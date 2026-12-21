@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF ve Fotoğraf Araçları: Fotoğraf büyütür, PDF düzenler ve çevirir</title>
+<meta name="description" content="Küçük fotoğrafı büyüt, PDF’i düzelt ya da başka biçime çevir. Dosyaların bilgisayarından çıkmaz.">
+<meta name="theme-color" content="#06231d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="PDF ve Fotoğraf Araçları: Fotoğraf büyütür, PDF düzenler ve çevirir">
+<meta property="og:description" content="Küçük fotoğrafı büyüt, PDF’i düzelt ya da başka biçime çevir. Dosyaların bilgisayarından çıkmaz.">
+<link rel="icon" href="../favicon.svg?s=8c3f7912" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css?s=dc43e79d">
+<link rel="stylesheet" href="../css/site.css?s=59190e80">
+<script src="../js/site.js?s=dfa6437f" defer></script>
+</head>
+<body>
+<!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+</svg>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<header class="top">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
+<nav aria-label="Ana menü"><ul>
+<li><a href="../index.html#projeler">Projeler</a></li>
+<li><a href="../index.html#nasil">Nasıl çalışır</a></li>
+<li><a href="../index.html#hizmetler">Hizmetler</a></li>
+<li><a href="../index.html#hakkinda">Hakkında</a></li>
+<li><a href="#iletisim">İletişim</a></li>
+</ul></nav>
+</div>
+</header>
+
+<main id="icerik" tabindex="-1">
+<section class="hero" aria-labelledby="baslik">
+<div class="top"><div class="wrap hero-copy">
+<h1 id="baslik">PDF ve Fotoğraf Araçları</h1>
+<div>
+<p class="hero-lead">Küçük fotoğrafı büyüt, PDF’i düzelt ya da başka biçime çevir. Dosyaların bilgisayarından çıkmaz.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=PDF%20ve%20Foto%C4%9Fraf%20Ara%C3%A7lar%C4%B1%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/PDF-ve-Fotograf-Araclari.exe.kilit" data-dosya="PDF-ve-Fotograf-Araclari.exe" data-ad="PDF ve Fotoğraf Araçları" aria-label="PDF ve Fotoğraf Araçları: indir (88 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir (88 MB)</a>
+<a class="text-link" href="#kurulum">Kurulum adımları</a>
+</div>
+</div>
+</div></div>
+<figure class="hero-shot"><div class="wrap">
+<img src="../img/pdf-duzenle.webp" width="1280" height="800" fetchpriority="high" alt="PDF düzenleme ekranı: örnek sözleşmede IBAN satırı sarıyla vurgulanmış, sağ üste onay yazısı ve imza eklenmiş.">
+<figcaption>PDF düzenleme ekranı. Belge ve kişi uydurmadır.</figcaption>
+</div></figure>
+</section>
+
+<section class="section sheet" aria-labelledby="ozellikler">
+<div class="wrap install">
+<h2 id="ozellikler">PDF ve fotoğraf işleri tek pencerede.</h2>
+<div class="features">
+<div><h3>Fotoğrafı 4 kata kadar büyütür</h3><p>Yapay zekâ kenarları ve dokuyu netleştirir. Bitince önceki ve sonraki hâli yan yana karşılaştırırsın.</p></div>
+<div><h3>PDF’teki yazıyı değiştirir</h3><p>Satıra tıkla ve yenisini yaz. Yazı, vurgu, çizim, resim ve imza da eklersin.</p></div>
+<div><h3>İki yöne de çevirir</h3><p>Word, Excel, PowerPoint ve görselleri PDF yapar. PDF’i Word, Excel, JPG, PNG ya da düz metne çevirir.</p></div>
+<div><h3>Sayfaları düzenler</h3><p>Birleştirir, böler, sıralar ve döndürür. Dosyayı küçültür, filigran, sayfa numarası ve parola ekler.</p></div>
+</div>
+</div>
+</section>
+<figure class="wrap second-shot">
+<img src="../img/foto-buyut.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Büyütme sonucu: küçük bir mobilyacı görselinin sol yarısı bulanık, sağ yarısı net.">
+<figcaption>320 × 200 piksellik görselin 4 kat büyütülmüş hâli. Solda önce, sağda sonra.</figcaption>
+</figure>
+<section class="section catalog" id="kurulum" aria-labelledby="kurulum-baslik">
+<div class="wrap install">
+<div>
+<h2 id="kurulum-baslik">Kurulum</h2>
+<dl class="facts">
+<div><dt>Durum</dt><dd>Sürüm 1.0</dd></div>
+<div><dt>Çalıştığı yer</dt><dd>Windows</dd></div>
+<div><dt>Teknoloji</dt><dd>Python, PDFium, Real-ESRGAN, WebView2</dd></div>
+</dl>
+</div>
+<div class="install-body">
+<p>Kurulum yok. Dosyayı indir ve çift tıkla. İlk açılış yarım dakika sürebilir.</p>
+<div><h3>Bilmen gerekenler</h3>
+<ul class="needs">
+<li>Windows 10 ya da 11. Pencere açılmazsa Microsoft Edge WebView2 Runtime kurulu olmalı</li>
+<li>Dosya imzalı olmadığı için Windows ilk açılışta “bilinmeyen yayıncı” uyarısı gösterebilir</li>
+<li>Office dosyalarını PDF yapmak için bilgisayarda Microsoft Office olmalı. PDF’ten Word’e çevirirken Word yoksa sade bir düzen çıkar</li>
+<li>Büyütme, ayrı ekran kartı olan bilgisayarda saniyeler, olmayanda dakikalar sürebilir</li>
+<li>Yapay zekâ eksik ayrıntıyı tahmin eder. Kimlik ya da kanıt fotoğrafında kullanma</li>
+<li>Taranmış sayfalardaki yazıyı okuyamaz ve değiştiremez</li>
+<li>Beyazla kapatmak alttaki yazıyı silmez. Gizli bilgi için Belge Karartma’yı kullan</li>
+</ul></div>
+<div><h3>Dosyanın SHA-256 özeti</h3><p class="hash">f3eb48305e6d862d84df30012f8676bad5f7a21c1d12946d8947c9bd8ff9311f</p></div>
+</div>
+</div>
+</section>
+
+<nav class="wrap pager" aria-label="Diğer programlar">
+<a href="filament-studio.html"><span class="muted">Önceki</span><span class="pager-name">Filament Studio</span></a>
+<a href="son-tarih-takip.html"><span class="muted">Sonraki</span><span class="pager-name">Son Tarih Takip</span></a>
+</nav>
+</main>
+
+<footer class="contact" id="iletisim">
+<div class="wrap section">
+<h2>Bir şey kurmak istiyorsan yaz.</h2>
+<p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
+<ul>
+<li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
+<li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
+<li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+</ul>
+</div>
+<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
+</footer>
+<p class="sr-only" role="status" data-status></p>
+</body>
+</html>
