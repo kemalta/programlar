@@ -161,6 +161,26 @@
     document.querySelector('.nav ul').append(item);
   }
 
+  // Telefonda menü açılır listedir: bir bağlantıya dokununca kapanır
+  const menu = document.getElementById('menu');
+  menu?.addEventListener('click', (event) => { if (event.target.closest('a')) menu.hidePopover?.(); });
+
+  // Telefonda uzun teknoloji dizini kısa başlar
+  const tools = document.querySelector('.tools');
+  if (tools && tools.children.length > 8) {
+    tools.classList.add('short');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn tools-more';
+    more.textContent = `${tools.children.length} teknolojinin tümünü göster`;
+    more.addEventListener('click', () => {
+      tools.classList.remove('short');
+      more.remove();
+      tools.children[8].querySelector('a')?.focus({ preventScroll: true });
+    });
+    tools.after(more);
+  }
+
   const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
   let restack = () => {};
   let wake = () => {};
@@ -260,6 +280,7 @@
     let since = 0;
     let visible = true;
     let running = false;
+    let drawn = 0;
     let hot = -1; // imlecin üstünde durduğu iş
     let hand = null; // imlecin ekrandaki yeri
     let waves = [];
@@ -380,15 +401,22 @@
     };
     const loop = (now) => {
       if (!visible || document.hidden) { running = false; return; }
+      if (!wide.matches) { // telefon: yollar ekranda değilse dur, ekrandaysa saniyede 30 kare yeter
+        if (!waves.length && panes.getBoundingClientRect().bottom > innerHeight + 40) { running = false; draw(now); return; }
+        if (now - drawn < 30) { requestAnimationFrame(loop); return; }
+        drawn = now;
+      }
       draw(now);
       requestAnimationFrame(loop);
     };
     const start = () => { if (!still && !running && visible && !document.hidden) { running = true; requestAnimationFrame(loop); } };
     route = (n) => { on = n; since = performance.now(); if (still) draw(since); };
     route(Math.max(0, jobs.findIndex((j) => j.getAttribute('aria-selected') === 'true')));
-    const wave = (x, y, small) => { if (!still) waves = [...waves.slice(-5), { x, y, at: performance.now(), life: small ? 700 : 1300, size: small ? 170 : 620 }]; };
+    const wave = (x, y, small) => { if (!still) waves = [...waves.slice(-5), { x, y, at: performance.now(), life: small ? 700 : 1300, size: small ? 170 : 620 }]; start(); };
     stage.addEventListener('dalga', (event) => wave(event.detail.x, event.detail.y, event.detail.small));
-    stage.addEventListener('pointerdown', (event) => wave(event.clientX, event.clientY));
+    // Parmakla kaydırmaya başlamak dokunuş sayılmaz: dalga yalnızca tamamlanan dokunuşta çıkar
+    stage.addEventListener('click', (event) => { if (event.clientX || event.clientY) wave(event.clientX, event.clientY); });
+    addEventListener('scroll', () => { if (!running && !wide.matches) start(); }, { passive: true });
     if (matchMedia('(hover: hover)').matches) {
       stage.addEventListener('pointermove', (event) => {
         hand = { x: event.clientX, y: event.clientY };
@@ -507,14 +535,16 @@
     });
 
     // Doğrularak gelen görüntüler ve satırlar
+    // Telefonda yalnızca iş görüntüleri: dar sütunda yatan başlık altındaki yazının üstüne biniyor
+    const wideScreen = matchMedia('(min-width: 60rem)');
     const lean = [
       ...[...document.querySelectorAll('.work')].map((el, i) => [el, el.querySelector('.slab'), (v) => `translateZ(${-v * 200}px) rotateY(${(i % 2 ? -1 : 1) * v * 42}deg) rotateX(${v * 14}deg)`]),
-      ...[...document.querySelectorAll('.part-head, .about, .contact .section')].map((el) => [el, el.querySelector('h2'), (v) => `translateY(${v * 70}px) rotateX(${-v * 78}deg)`]),
-      ...[...document.querySelectorAll('.project')].map((el) => [el, el.querySelector('a'), (v) => `translateZ(${-v * 90}px) rotateX(${-v * 62}deg)`]),
-      ...cards.map((el) => [el, el.querySelector('.slab'), (v) => `translateZ(${-v * 120}px) rotateX(${v * 48}deg)`, () => !spinning()]),
+      ...[...document.querySelectorAll('.part-head, .about, .contact .section')].map((el) => [el, el.querySelector('h2'), (v) => `translateY(${v * 70}px) rotateX(${-v * 78}deg)`, () => wideScreen.matches]),
+      ...[...document.querySelectorAll('.project')].map((el) => [el, el.querySelector('a'), (v) => `translateZ(${-v * 90}px) rotateX(${-v * 62}deg)`, () => wideScreen.matches]),
+      ...cards.map((el) => [el, el.querySelector('.slab'), (v) => `translateZ(${-v * 120}px) rotateX(${v * 48}deg)`, () => wideScreen.matches && !spinning()]),
     ].filter(([, target]) => target);
-    for (const [el, target, , when] of lean) {
-      if (when) continue;
+    wideScreen.addEventListener('change', () => { for (const [, target] of lean) target.style.transform = ''; wake(); });
+    for (const [, target] of lean) {
       if (target.matches('.slab')) target.classList.add('solid');
     }
     scenes.push(() => {

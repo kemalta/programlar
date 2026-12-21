@@ -111,7 +111,7 @@
     input.addEventListener('input', show);
     svg.classList.add('grab-x');
     const drag = (event) => { input.value = ((place(svg, event).x - 30) / 300) * 100; show(); };
-    svg.addEventListener('pointerdown', (event) => { svg.setPointerCapture(event.pointerId); drag(event); });
+    svg.addEventListener('pointerdown', (event) => { svg.setPointerCapture(event.pointerId); if (event.pointerType === 'mouse') drag(event); }); // parmak kaydırıyor olabilir, yana hareketi bekle
     svg.addEventListener('pointermove', (event) => { if (svg.hasPointerCapture(event.pointerId)) drag(event); });
     row.append(field);
     say('Resmin üstünde de sürükleyebilirsin.');
@@ -125,12 +125,15 @@
     const field = make('label', { className: 'try-text' }, make('span', { textContent: 'Gizlenecek yazı' }), input);
     let covered = true;
     const move = (bar, x, y) => { bar.style.transform = `translate(${x}px, ${y}px)`; };
-    const tell = () => say(covered ? 'İki sayfa şimdi aynı görünüyor. Kutuyu sürükle ya da kaldır.' : `Soldaki dosyadan kopyalanan: “${secret.textContent}”. Sağdakinden: hiçbir şey.`);
+    const tell = () => say(covered ? 'İki sayfa şimdi aynı görünüyor. Kutuları yeniden kaldırabilirsin.' : `Soldaki dosyadan kopyalanan: “${secret.textContent}”. Sağdakinden: hiçbir şey.`);
     const flip = button('Kutuları kaldır', () => { take(); covered = !covered; for (const b of bars) move(b, 0, covered ? 0 : 66); flip.textContent = covered ? 'Kutuları kaldır' : 'Kutuları koy'; tell(); });
     input.addEventListener('input', () => { take(); secret.textContent = input.value || ' '; tell(); });
     for (const bar of bars) {
       let from = null;
+      // Parmakla: dokununca kalkar ya da geri gelir, sayfa kaydırması kesilmez. Fareyle: sürüklenir.
+      bar.addEventListener('click', (event) => { if (event.pointerType !== 'mouse') flip.click(); });
       bar.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse') return;
         take();
         bar.setPointerCapture(event.pointerId);
         const p = place(svg, event);
@@ -151,7 +154,7 @@
       bar.addEventListener('pointercancel', drop);
     }
     row.append(field, flip);
-    say('Kendi yazını yaz, kutuyu tutup sürükle. Yazdığın bu sayfadan çıkmaz.');
+    say(`Kendi yazını yaz, kutu${matchMedia('(pointer: coarse)').matches ? 'ya dokun' : 'yu tutup sürükle'}. Yazdığın bu sayfadan çıkmaz.`);
   }
 
   function tarih(figure, { row, say, take }) {
