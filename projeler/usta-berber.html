@@ -87,18 +87,14 @@
 </dl>
 </div>
 <div class="install-body">
-<p>Kaynak kodu kapalı bir depoda. Erişim aldıktan sonra proje klasöründe şunları çalıştır:</p>
+<p>Kaynak kodu kapalı bir depoda. Erişim aldıktan sonra Baslat.bat dosyasına çift tıkla. Veritabanını ve rastgele bir yönetici şifresini kendisi oluşturur.</p>
 <div class="code">
-<pre tabindex="0" role="region" aria-label="Usta Berber kurulum komutları"><code>npm install
-cp .env.example .env
-npm run db:setup
-npm run dev</code></pre>
+<pre tabindex="0" role="region" aria-label="Usta Berber kurulum komutları"><code>node scripts/baslat.mjs</code></pre>
 <button class="copy" type="button" data-copy hidden aria-label="Usta Berber kurulum komutları: kopyala"><svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-done" aria-hidden="true"><use href="#i-check"/></svg></button>
 </div>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
-<li>Node.js</li>
-<li>.env içinde SESSION_SECRET ve ADMIN_PASSWORD değerlerini kendin belirle</li>
+<li>Node.js 22 ya da üstü, ilk açılışta internet</li>
 <li>SQLite ile başlar, istersen PostgreSQL’e geçer</li>
 <li>SMS göndermez, WhatsApp hatırlatma bağlantısı sunar</li>
 </ul></div>

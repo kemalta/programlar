@@ -81,22 +81,20 @@
 </dl>
 </div>
 <div class="install-body">
-<p>Kaynak kodu kapalı bir depoda. Erişim aldıktan sonra proje klasöründe şunları çalıştır:</p>
+<p>Kaynak kodu kapalı bir depoda. Erişim aldıktan sonra Windows’ta Docker Desktop açıkken Baslat.bat dosyasına çift tıkla. Elle kurmak için:</p>
 <div class="code">
-<pre tabindex="0" role="region" aria-label="StudyMate kurulum komutları"><code>docker compose up -d postgres redis qdrant ollama
-docker exec -it ollama ollama pull qwen2.5:7b
-docker exec -it ollama ollama pull bge-m3
-pip install -e &quot;.[dev]&quot;
-cp .env.example .env
-python -m studymate.main</code></pre>
+<pre tabindex="0" role="region" aria-label="StudyMate kurulum komutları"><code>cp .env.example .env
+docker compose up -d --build
+docker compose exec ollama ollama pull qwen2.5:7b
+docker compose exec ollama ollama pull bge-m3</code></pre>
 <button class="copy" type="button" data-copy hidden aria-label="StudyMate kurulum komutları: kopyala"><svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-done" aria-hidden="true"><use href="#i-check"/></svg></button>
 </div>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
-<li>Python 3.11 ya da üstü ve Docker</li>
+<li>Docker</li>
 <li>16 GB RAM ya da 8 GB ekran kartı belleği</li>
 <li>.env içinde BOT_TOKEN ve ADMIN_IDS</li>
-<li>Uzun işler için ayrı terminalde: arq studymate.workers.arq_tasks.WorkerSettings</li>
+<li>İlk kurulum birkaç GB indirir</li>
 </ul></div>
 </div>
 </div>

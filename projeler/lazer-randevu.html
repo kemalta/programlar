@@ -84,21 +84,15 @@
 </dl>
 </div>
 <div class="install-body">
-<p>Kaynak kodu kapalı bir depoda. Erişim aldıktan sonra proje klasöründe şunları çalıştır:</p>
+<p>Kaynak kodu kapalı bir depoda. Erişim aldıktan sonra Baslat.bat dosyasına çift tıkla. Veritabanını ve rastgele bir yönetici şifresini kendisi oluşturur.</p>
 <div class="code">
-<pre tabindex="0" role="region" aria-label="Lazer Randevu kurulum komutları"><code>npm install
-cp .env.example .env
-npm run db:start
-npm run db:migrate
-npm run db:seed
-npm run dev</code></pre>
+<pre tabindex="0" role="region" aria-label="Lazer Randevu kurulum komutları"><code>node scripts/baslat.mjs</code></pre>
 <button class="copy" type="button" data-copy hidden aria-label="Lazer Randevu kurulum komutları: kopyala"><svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-done" aria-hidden="true"><use href="#i-check"/></svg></button>
 </div>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
-<li>Node.js 20 ya da üstü ve PostgreSQL</li>
-<li>NOTIFICATION_MODE=mock iken hiçbir mesaj dışarı çıkmaz</li>
-<li>Hatırlatmalar için: npm run reminders</li>
+<li>Node.js 22 ve PostgreSQL 15 ya da üstü, ilk açılışta internet</li>
+<li>Bildirimler deneme modunda başlar; .env içine sağlayıcı bilgilerini yazana kadar müşteriye ileti gitmez</li>
 </ul></div>
 </div>
 </div>

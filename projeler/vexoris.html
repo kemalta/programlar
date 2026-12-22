@@ -63,7 +63,7 @@
 <h2 id="ozellikler">Tarama, izin verdiğin yerde durur.</h2>
 <div class="features">
 <div><h3>Kapsam denetimi</h3><p>Hedefleri projeye tanımlarsın. Kapsam dışı bir hedef çalıştırılmaz, deneme denetim kaydına yazılır.</p></div>
-<div><h3>Ağ keşfi</h3><p>Nmap ile açık portları ve servisleri bulur. Nmap kurulu değilse uygulama deneme verisiyle açılır.</p></div>
+<div><h3>Ağ keşfi</h3><p>Nmap ile ağdaki cihazları, açık portları ve servisleri bulur, listeler. Nmap kurulu değilse örnek çıktı gösterir ve bunu açıkça yazar.</p></div>
 <div><h3>Yerel yapay zekâ</h3><p>Yardımcı, Ollama üzerinden kendi bilgisayarında çalışır. Hassas veriler modele gitmeden ayıklanır.</p></div>
 <div><h3>Sırada</h3><p>Kablosuz ağ, web güvenliği, zafiyet yönetimi, kanıt ve rapor ekranları menüde yer alıyor ama henüz yapılmadı.</p></div>
 </div>
@@ -89,8 +89,8 @@ dotnet run --project src/Vexoris.App</code></pre>
 </div>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
-<li>Windows ve .NET 8 SDK</li>
-<li>İsteğe bağlı: Nmap ve Ollama</li>
+<li>Windows ve .NET 8 SDK. Paketle.bat, .NET istemeyen tek dosya üretir</li>
+<li>Tarama için Nmap, yapay zekâ için Ollama</li>
 <li>Yalnızca yetkili olduğun ağlarda tarama yap</li>
 </ul></div>
 </div>

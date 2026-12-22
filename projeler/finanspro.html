@@ -87,19 +87,16 @@
 </dl>
 </div>
 <div class="install-body">
-<p>Kaynak kodu kapalı bir depoda. Erişim aldıktan sonra proje klasöründe şunları çalıştır:</p>
+<p>Kaynak kodu kapalı bir depoda. Erişim aldıktan sonra Baslat.bat dosyasına çift tıkla. Veritabanını kendisi kurar ve programı tarayıcıda açar.</p>
 <div class="code">
-<pre tabindex="0" role="region" aria-label="FinansPro kurulum komutları"><code>dotnet run --project backend/FinansPro.Api
-cd frontend
-npm install
-npm run dev</code></pre>
+<pre tabindex="0" role="region" aria-label="FinansPro kurulum komutları"><code>node scripts/baslat.mjs</code></pre>
 <button class="copy" type="button" data-copy hidden aria-label="FinansPro kurulum komutları: kopyala"><svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-done" aria-hidden="true"><use href="#i-check"/></svg></button>
 </div>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
-<li>.NET 8 SDK, Node.js ve PostgreSQL</li>
-<li>PostgreSQL 5433 portunda; bağlantı bilgisi appsettings.json içinde</li>
-<li>API ve web arayüzü ayrı terminallerde çalışır</li>
+<li>.NET 8 SDK, Node.js 22 ve PostgreSQL 15 ya da üstü</li>
+<li>İlk açılışta internet</li>
+<li>Hazır deneme hesaplarının şifresini ilk girişten sonra değiştir</li>
 <li>Resmî e-belge üretmez</li>
 </ul></div>
 </div>
