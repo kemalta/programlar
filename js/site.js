@@ -207,6 +207,8 @@
       restack(jobs.indexOf(chosen));
       route(jobs.indexOf(chosen));
       if (focus) chosen.focus();
+      const shift = chosen.getBoundingClientRect().left - list.getBoundingClientRect().left; // telefonda yana kayan listede seçilen iş görünsün
+      if (list.scrollWidth > list.clientWidth && (shift < 0 || shift + chosen.offsetWidth > list.clientWidth)) list.scrollLeft += shift - 16;
     };
     list.setAttribute('role', 'tablist');
     const wide = matchMedia('(min-width: 60rem)');
@@ -443,7 +445,7 @@
         if (n === front) return;
         deck.forEach((p, i) => {
           p.classList.toggle('leaving', i === front);
-          p.style.setProperty('--k', (i - n + deck.length) % deck.length);
+          p.style.setProperty('--k', Math.min((i - n + deck.length) % deck.length, 5)); // beşten derindekiler aynı yerde durur, deste ekrandan taşmaz
           p.querySelector('img')?.setAttribute('aria-hidden', String(i !== n));
         });
         if (front >= 0) panes.classList.remove('deal');

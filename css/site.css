@@ -212,6 +212,13 @@ figcaption { margin-top: var(--space-3); color: var(--color-muted); font-size: v
   .pane img { max-height: var(--pane); }
 }
 
+/* Altıdan çok iş olunca satırlar sıkılaşır, liste aynı yeri kaplar */
+@media (max-width: 59.99rem) {
+  .sik { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; justify-content: start; gap: var(--space-1); margin-inline: calc(var(--space-1) * -1); padding: var(--space-1); overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--color-control) transparent; }
+  .sik .job { padding-inline: var(--space-3); font-size: var(--text-sm); white-space: nowrap; }
+}
+@media (min-width: 60rem) { .sik .job { min-height: max(var(--target), calc(var(--job) * 6 / 11)); padding-block: 0; font-size: var(--text-base); } }
+
 /* Başlık sorar, ziyaretçi yazar, alttaki cümle yanıt verir */
 .hero-lead { min-height: calc(1em * 1.45); }
 .replied { color: var(--color-label); }

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teklif Peşinde: Cevap gelmeyen teklifleri hatırlatır</title>
+<meta name="description" content="Teklifi yaz, unut. Üç gün ses çıkmazsa program sana hatırlatır, mesajı da hazır verir.">
+<meta name="theme-color" content="#06231d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Teklif Peşinde: Cevap gelmeyen teklifleri hatırlatır">
+<meta property="og:description" content="Teklifi yaz, unut. Üç gün ses çıkmazsa program sana hatırlatır, mesajı da hazır verir.">
+<link rel="icon" href="../favicon.svg?s=8c3f7912" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css?s=dc43e79d">
+<link rel="stylesheet" href="../css/site.css?s=270ff594">
+<script src="../js/site.js?s=57cbea5c" defer></script>
+</head>
+<body>
+<!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+</svg>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<header class="top">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
+<nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
+<li><a href="../index.html#projeler">Projeler</a></li>
+<li><a href="../index.html#nasil">Nasıl çalışır</a></li>
+<li><a href="../index.html#hizmetler">Hizmetler</a></li>
+<li><a href="../index.html#hakkinda">Hakkında</a></li>
+<li><a href="#iletisim">İletişim</a></li>
+</ul></nav>
+</div>
+</header>
+
+<main id="icerik" tabindex="-1">
+<section class="hero" aria-labelledby="baslik">
+<div class="top"><div class="wrap hero-copy">
+<h1 id="baslik">Teklif Peşinde</h1>
+<div>
+<p class="hero-lead">Teklifi yaz, unut. Üç gün ses çıkmazsa program sana hatırlatır, mesajı da hazır verir.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=Teklif%20Pe%C5%9Finde%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Teklif-Pesinde-Kur.exe.kilit" data-dosya="Teklif-Pesinde-Kur.exe" data-ad="Teklif Peşinde" aria-label="Teklif Peşinde: indir (17 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir (17 MB)</a>
+<a class="text-link" href="#kurulum">Kurulum adımları</a>
+</div>
+</div>
+</div></div>
+<figure class="hero-shot"><div class="wrap">
+<img src="../img/teklif-pesinde.webp" width="1280" height="846" fetchpriority="high" alt="Bugün ekranı: üç müşteriden günlerdir haber yok; her birinin yanında Hatırlat, Kabul etti, Olmadı ve Ertele düğmeleri.">
+<figcaption>Bugün dönülecek müşteriler. Örnek verilerle.</figcaption>
+</div></figure>
+</section>
+
+<section class="section sheet" aria-labelledby="ozellikler">
+<div class="wrap install">
+<h2 id="ozellikler">Teklif verdin, müşteri sustu. Sıra kimde?</h2>
+<div class="features">
+<div><h3>Kapalıyken de haber verir</h3><p>Bildirimi açarsan her gün seçtiğin saatte, dönüş yapmayan müşteriyi ve teklifin tutarını Windows bildirimiyle gösterir.</p></div>
+<div><h3>Mesaj hazır</h3><p>Tek tıkla WhatsApp’ta açılır: “16 Aralık’ta ilettiğim teklifi inceleme fırsatınız oldu mu?” Metni kendi dilinle değiştirebilirsin.</p></div>
+<div><h3>Kaydı kısa</h3><p>Müşteri ve tutar yeter. Teklifin PDF’ini seçersen toplam tutarı içinden bulmayı dener.</p></div>
+<div><h3>Neden olmadığını gösterir</h3><p>Kabul edilenleri, bekleyen tutarı ve kaybettiğin işlerin sebeplerini tek ekranda görürsün.</p></div>
+</div>
+</div>
+</section>
+<figure class="wrap second-shot">
+<img src="../img/teklif-pesinde-mesaj.webp" width="1280" height="846" loading="lazy" decoding="async" alt="Hatırlatma penceresi: müşteri adı, tarih ve tutarı yerleştirilmiş hazır mesaj, WhatsApp’ta aç düğmesi.">
+<figcaption>Hazır mesaj, göndermeden önce değiştirilebilir.</figcaption>
+</figure>
+<section class="section catalog" id="kurulum" aria-labelledby="kurulum-baslik">
+<div class="wrap install">
+<div>
+<h2 id="kurulum-baslik">Kurulum</h2>
+<dl class="facts">
+<div><dt>Durum</dt><dd>Sürüm 1.0</dd></div>
+<div><dt>Çalıştığı yer</dt><dd>Windows</dd></div>
+<div><dt>Teknoloji</dt><dd>Python, SQLite, WebView2</dd></div>
+</dl>
+</div>
+<div class="install-body">
+<p>İndirdiğin dosyaya çift tıkla. Yönetici izni istemeden kurulur, masaüstüne kısayol koyar ve açılır. Teklif listen Excel’deyse toplu alabilirsin.</p>
+<div><h3>Bilmen gerekenler</h3>
+<ul class="needs">
+<li>Windows 10 ya da 11. WebView2 eksikse kurulum haber verir ve Microsoft’un sayfasını açar</li>
+<li>Mesajı program göndermez, WhatsApp’ta hazır açar. Gönder düğmesine sen basarsın</li>
+<li>PDF’ten tutar okuma yalnızca metin içeren PDF’lerde çalışır, taranmış sayfada tutarı sen yazarsın</li>
+<li>Kayıtların bilgisayarında durur, her gün yedek alınır</li>
+<li>Dosya imzalı değil. Windows “kişisel bilgisayarınızı korudu” derse Ek bilgi, sonra Yine de çalıştır’a bas</li>
+</ul></div>
+<div><h3>Dosyanın SHA-256 özeti</h3><p class="hash">5ef2c0667d8d377516b99f692fc4ae4d810ec56e5b7b67050f533637b1c9733c</p></div>
+</div>
+</div>
+</section>
+
+<nav class="wrap pager" aria-label="Diğer programlar">
+<a href="zam-nobetcisi.html"><span class="muted">Önceki</span><span class="pager-name">Zam Nöbetçisi</span></a>
+<a href="patron-ozeti.html"><span class="muted">Sonraki</span><span class="pager-name">Patron Özeti</span></a>
+</nav>
+</main>
+
+<footer class="contact" id="iletisim">
+<div class="wrap section">
+<h2>Bir şey kurmak istiyorsan yaz.</h2>
+<p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
+<ul>
+<li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
+<li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
+<li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+</ul>
+</div>
+<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
+</footer>
+<p class="sr-only" role="status" data-status></p>
+</body>
+</html>
