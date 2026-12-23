@@ -13,12 +13,10 @@
     const input = form.querySelector('input');
     const lead = document.querySelector('.hero-lead');
     const first = lead.textContent;
-    const picker = document.querySelector('[data-secici]');
-    const stage = document.querySelector('.open');
     const MARKS = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
     const words = (text) => text.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, (h) => MARKS[h]).split(/[^a-z0-9]+/).filter((w) => w.length > 1);
     // Anlamı taşımayan sözcükler sonucu bozmasın
-    const EMPTY = new Set(words('bir bu şu ve ile için de da mi mı ne nasıl var yok çok en ben benim bana istiyorum istedim lazım gerek yapmak yap etmek olsun program programı uygulama takip bilgisayarda bilgisayarım kolay hızlı'));
+    const EMPTY = new Set(words('bir bu şu ve ile için de da mi mı ne nasıl var yok çok en ben benim bana istiyorum istedim lazım gerek yapmak yap etmek olsun program programı uygulama takip takibi takibini bilgisayarda bilgisayarım kolay hızlı'));
     const list = JSON.parse(document.getElementById('programlar').textContent)
       .map((p) => ({ ...p, strong: words(p.guclu), weak: words(p.zayif).filter((w) => w.length > 3 && !EMPTY.has(w)) }));
     // Türkçe ekler sona gelir: sözcüklerin başı aynıysa aynı işten söz ediliyordur
@@ -46,32 +44,27 @@
       const { asked, best } = search(input.value);
       found = best;
       let text = first;
-      if (best) text = best.is === null ? `Buna en yakın: ${best.ad}. Bul’a bas, sayfasını aç.` : `Buna en yakın: ${best.ad}. Bul’a bas, indirmeye geç.`;
+      if (best?.yer.startsWith('#kat-')) text = `Bunu ben kurarım: ${best.ad}. Bul’a bas, katına çık.`;
+      else if (best) text = best.yer.startsWith('#') ? `Buna en yakın: ${best.ad}. Bul’a bas, indirmeye geç.` : `Buna en yakın: ${best.ad}. Bul’a bas, sayfasını aç.`;
       else if (asked.join('').length > 4) text = 'Buna uyan bir programım yok. Bul’a bas, bana yaz.';
       if (text !== shown) { shown = text; lead.textContent = text; }
       lead.classList.toggle('replied', text !== first);
-      if (best && best.is !== null) picker?.dispatchEvent(new CustomEvent('sec', { detail: best.is }));
+      window.pasaj?.light(best?.yer.startsWith('#') ? best.yer.slice(1) : null); // uyan dükkânın tabelası yanar
     };
     let timer;
-    input.addEventListener('input', () => {
-      const box = input.getBoundingClientRect();
-      const along = Math.min(box.width - 20, 20 + input.value.length * 9);
-      stage.dispatchEvent(new CustomEvent('dalga', { detail: { x: box.left + along, y: box.top + box.height / 2, small: true } }));
-      clearTimeout(timer);
-      timer = setTimeout(answer, 140);
-    });
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(answer, 140); });
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       clearTimeout(timer);
       if (!input.value.trim()) { input.focus(); return; }
       answer();
-      if (!found) { document.getElementById('iletisim').scrollIntoView(); document.querySelector('.mail').focus({ preventScroll: true }); return; }
-      if (found.is === null) { location.href = found.url; return; }
-      const button = document.querySelector(`#pencere-${found.is} .btn-primary`);
-      button.focus({ preventScroll: true });
-      button.scrollIntoView({ block: 'nearest' });
-      const box = button.getBoundingClientRect();
-      stage.dispatchEvent(new CustomEvent('dalga', { detail: { x: box.left + box.width / 2, y: box.top } }));
+      const place = found ? found.yer : '#iletisim';
+      if (!place.startsWith('#')) { location.href = place; return; }
+      const section = document.getElementById(place.slice(1));
+      const arrive = () => { window.pasaj?.light(null); (section.querySelector('.btn-primary, .mail') ?? section).focus({ preventScroll: true }); };
+      if (window.pasaj?.walk && window.pasaj.go(place, arrive)) { history.pushState(null, '', place); return; }
+      section.scrollIntoView();
+      arrive();
     });
   }
 
@@ -280,21 +273,5 @@
   const SETUPS = { buyut, karart, tarih, elden, akis, kilit };
   for (const [name, setUp] of Object.entries(SETUPS)) {
     for (const figure of document.querySelectorAll(`.sema-${name}`)) setUp(figure, panelOf(figure));
-  }
-
-  // --- Katman yığını: imleçle eğilir, levhaya tıklayınca açıklaması gelir ---
-  const stack = document.querySelector('.stack');
-  if (stack) {
-    const layers = [...document.querySelectorAll('.layer')];
-    [...stack.querySelectorAll('.plate')].forEach((plate, i) => plate.addEventListener('click', () => layers[i].scrollIntoView({ block: 'center' })));
-    if (!still && matchMedia('(hover: hover)').matches) {
-      const inner = stack.querySelector('.stack-in');
-      stack.addEventListener('pointermove', (event) => {
-        const box = stack.getBoundingClientRect();
-        inner.style.setProperty('--tilt-z', `${(((event.clientX - box.left) / box.width - 0.5) * 36).toFixed(1)}deg`);
-        inner.style.setProperty('--tilt-x', `${(((event.clientY - box.top) / box.height - 0.5) * -22).toFixed(1)}deg`);
-      }, { passive: true });
-      stack.addEventListener('pointerleave', () => { inner.style.removeProperty('--tilt-z'); inner.style.removeProperty('--tilt-x'); });
-    }
   }
 })();

@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tekstil Takip: Üretim, kumaş lot ve fason takibi</title>
 <meta name="description" content="Hangi parti hangi atölyede, kaç adet, ne zaman dönecek? Okut ve gör.">
-<meta name="theme-color" content="#06231d">
+<meta name="theme-color" content="#0b2a33">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Tekstil Takip: Üretim, kumaş lot ve fason takibi">
 <meta property="og:description" content="Hangi parti hangi atölyede, kaç adet, ne zaman dönecek? Okut ve gör.">
-<link rel="icon" href="../favicon.svg?s=8c3f7912" type="image/svg+xml">
+<link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="../css/tokens.css?s=dc43e79d">
-<link rel="stylesheet" href="../css/site.css?s=270ff594">
-<script src="../js/site.js?s=57cbea5c" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Onest:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css?s=5e2b3912">
+<link rel="stylesheet" href="../css/site.css?s=673d8d57">
+<script src="../js/hazir.js?s=4c1c442d"></script>
+<script src="../js/site.js?s=03e719a7" defer></script>
 </head>
 <body>
 <!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
@@ -34,9 +35,9 @@
 <div class="wrap nav">
 <a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
 <nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
-<li><a href="../index.html#projeler">Projeler</a></li>
-<li><a href="../index.html#nasil">Nasıl çalışır</a></li>
+<li><a href="../index.html#projeler">Programlar</a></li>
 <li><a href="../index.html#hizmetler">Hizmetler</a></li>
+<li><a href="../index.html#yapay-zeka">Yapay zekâ</a></li>
 <li><a href="../index.html#hakkinda">Hakkında</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul></nav>
@@ -44,21 +45,21 @@
 </header>
 
 <main id="icerik" tabindex="-1">
-<section class="hero" aria-labelledby="baslik">
-<div class="top"><div class="wrap hero-copy">
-<h1 id="baslik">Tekstil Takip</h1>
-<div>
+<section class="cephe r3" aria-labelledby="baslik">
+<div class="wrap">
+<div class="dukkan-tabela"><h1 id="baslik">Tekstil Takip</h1></div>
+<div class="kapi-onu">
 <p class="hero-lead">Hangi parti hangi atölyede, kaç adet, ne zaman dönecek? Okut ve gör.</p>
 <div class="hero-actions">
 <a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=Tekstil%20Takip%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Tekstil-Takip-Kur.exe.kilit" data-dosya="Tekstil-Takip-Kur.exe" data-ad="Tekstil Takip" aria-label="Tekstil Takip: indir (83 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir (83 MB)</a>
 <a class="text-link" href="#kurulum">Kurulum adımları</a>
 </div>
 </div>
-</div></div>
-<figure class="hero-shot"><div class="wrap">
+<figure><div class="cerceve">
 <img src="../img/tekstil-takip.webp" width="1280" height="800" fetchpriority="high" alt="Tekstil Takip özet ekranı: atölyelerdeki adet, geciken iş, fire oranı ve borç kutuları, altında termin listesi.">
-<figcaption>Patron özeti, örnek kayıtlarla.</figcaption>
-</div></figure>
+</div>
+<figcaption>Patron özeti, örnek kayıtlarla.</figcaption></figure>
+</div>
 </section>
 
 <section class="section sheet" aria-labelledby="ozellikler">
@@ -73,11 +74,13 @@
 </div>
 </div>
 </section>
+<div class="section ek-goruntu">
 <figure class="wrap second-shot">
 <img src="../img/tekstil-telefon.webp" width="1280" height="840" loading="lazy" decoding="async" alt="Üç telefon ekranı: QR okut düğmesi, atölyedeki fiş ve bedenlere göre teslim alma.">
 <figcaption>Sahada kullanılan ekranlar: okut, fişi aç, geleni say.</figcaption>
 </figure>
-<section class="section catalog" id="kurulum" aria-labelledby="kurulum-baslik">
+</div>
+<section class="section" id="kurulum" aria-labelledby="kurulum-baslik">
 <div class="wrap install">
 <div>
 <h2 id="kurulum-baslik">Kurulum</h2>
@@ -104,24 +107,28 @@
 </div>
 </section>
 
-<nav class="wrap pager" aria-label="Diğer programlar">
+<nav class="komsular" aria-label="Diğer programlar"><div class="wrap pager">
 <a href="zimmet-takip.html"><span class="muted">Önceki</span><span class="pager-name">Zimmet Takip</span></a>
 <a href="belge-karartma.html"><span class="muted">Sonraki</span><span class="pager-name">Belge Karartma</span></a>
-</nav>
+</div></nav>
 </main>
 
-<footer class="contact" id="iletisim">
-<div class="wrap section">
+<footer class="kapanis" id="iletisim">
+<div class="sabit">
+<div class="wrap son">
+<div class="etiket yaz">
 <h2>Bir şey kurmak istiyorsan yaz.</h2>
 <p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
 <a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
-<ul>
+<ul class="hesaplar">
 <li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
 <li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
 <li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
 </ul>
 </div>
+</div>
 <div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
+</div>
 </footer>
 <p class="sr-only" role="status" data-status></p>
 </body>

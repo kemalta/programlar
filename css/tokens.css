@@ -1,47 +1,42 @@
-/* Tek doğruluk kaynağı: renk, yazı, boşluk ve hareket değerleri yalnızca burada tanımlanır.
-   Gerekçeler: design-system/MASTER.md */
-:root, .sheet .figure {
+/* Tek doğruluk kaynağı: renk, yazı, boşluk ve hareket değerleri yalnızca burada tanımlanır. Gerekçeler: DESIGN.md
+   js/pasaj.js 3B sahnenin boyalarını da buradan okur; o renkler altı haneli yazılmalıdır. */
+:root {
   color-scheme: dark;
 
-  /* Renk: devre kartı. Lehim maskesi yeşili zemin, kontak altını tek vurgu, baskı beyazı metin */
-  --color-label: #ffc83a;       /* tek vurgu: sinyal, birincil düğme, kontak yüzeyi */
-  --color-label-hover: #ffd76e;
-  --color-label-active: #e5ae1c;
-  --color-on-label: #06231d;
-  --color-ink: #effaf5;
-  --color-ground: #06231d;
-  --color-surface: #0a3029;     /* bir kat yukarıdaki yüzey */
-  --color-raised: #0f3d34;      /* düğme, yonga */
-  --color-muted: #a9c9bf;
-  --color-line: #1c5348;        /* ayraç */
-  --color-trace: #2b7363;       /* devre yolu, şema çizgisi */
-  --color-control: #6fa395;     /* kontrol kenarlığı, zeminde 3:1 üstü */
-  --color-error: #ffb0a3;
-  --color-veil: rgb(2 14 11 / 0.72);
-  --color-code-bg: #031713;
-  --color-code-text: #dff1ea;
-  --color-paper: #f7faf8;       /* şemalardaki kâğıt */
-  --color-print: #06231d;       /* kâğıdın üstündeki yazı */
-  --color-print-soft: #a8bdb6;
-}
+  /* Hanın boyaları */
+  --murekkep: #0b2a33;
+  --petrol: #134b56;
+  --petrol-acik: #1f6572;
+  --karo: #e9d9c0;
+  --hardal: #f2b01e;
+  --mercan: #ef6a45;
+  --camgobegi: #2cb8c6;
+  --beyaz: #fdfcf8;
+  --isik: #ffe9b8;
+  --gece: #0a1c2e;
 
-:root {
+  /* Dükkân tabelaları: sırayla döner, üstlerindeki yazı hep mürekkeptir */
+  --tabela-0: #f2b01e;
+  --tabela-1: #2cb8c6;
+  --tabela-2: #ee77ad;
+  --tabela-3: #45bd88;
+  --tabela-4: #7ba2fa;
+  --tabela-5: #f0714c;
+
   /* Yazı */
-  --font-display: "Chakra Petch", "Bahnschrift", "Arial Narrow", Arial, sans-serif;
-  --font-body: "Atkinson Hyperlegible Next", "Segoe UI", Arial, sans-serif;
+  --font-display: "Baloo 2", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Onest", "Segoe UI", Arial, sans-serif;
   --font-code: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
-  --display-weight: 600;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-lg: 1.25rem;
-  --text-xl: 1.625rem;
-  --text-2xl: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
-  --text-hero: clamp(2rem, 1rem + 5.4vw, 5.25rem);
-  --text-open: clamp(2.25rem, 1.2rem + 4.6vw, 4.75rem);
-  --leading-tight: 1.02;
-  --leading-snug: 1.2;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  --text-hero: clamp(2.5rem, 1.35rem + 4.4vw, 4.75rem);
+  --leading-tight: 0.98;
+  --leading-snug: 1.12;
   --leading-body: 1.6;
-  --measure: 62ch;
+  --measure: 64ch;
 
   /* Boşluk: 4/8 ölçeği */
   --space-1: 0.25rem;
@@ -53,45 +48,63 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-24: 6rem;
-  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
-  --gutter: clamp(1rem, 4vw, 3rem);
-  --container: 78rem;
+  --space-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --container: 80rem;
 
   /* Biçim */
-  --radius: 4px;
-  --border: 1px;
-  --rule: 3px;
+  --radius: 10px;
+  --radius-in: 6px;
+  --border: 2px;
   --target: 44px;
   --focus: 3px;
-  --job: max(4.25rem, min(100vh - 28.5rem, 28.75rem) / 5); /* beş iş, yandaki pencereyle aynı boyda biter */
-  --pane: max(16rem, 100vh - 28.5rem); /* açılış penceresi: indirme düğmesi ilk ekranda kalsın */
-  --shadow-window: 0 1.25rem 2.5rem -1rem rgb(0 0 0 / 0.6);
+  --bar: 3.75rem;            /* üst çubuğun boyu */
+  --ekran: 100svh;           /* js/pasaj.js gerçek pencere boyuyla değiştirir */
+  --shadow-sign: 0 1.5rem 2.5rem -1.25rem rgb(3 18 24 / 0.65);
+  --shadow-paper: 0 1.5rem 2rem -1.25rem rgb(60 12 0 / 0.55);
 
   /* Hareket */
   --duration: 180ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  --duration-deck: 620ms;       /* pencere destesinin karışması */
-  --depth: 1100px;              /* 3B sahnelerin bakış uzaklığı */
-  --slab: 14px;                 /* pencere levhasının kalınlığı */
-  --loop: 7s;                   /* bir şemanın baştan sona süresi */
-  --lift: 4.25rem;              /* katman levhaları arasındaki boşluk */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --loop: 7s;                /* bir şemanın baştan sona süresi */
 }
 
-/* Veri sayfası: uzun açıklamaların durduğu açık bölümler */
-.sheet {
+/* Boyalı yüzeyler. Her yüzey kendi yazı, çizgi ve denetim rengini getirir */
+:root, .petrol, .kat-plani {
+  --zemin: var(--petrol);
+  --yazi: var(--beyaz);
+  --soluk: #b9dadd;
+  --cizgi: #2f7683;
+  --denetim: #7fb6be;
+  --yuzey: var(--murekkep);
+  --vurgu: var(--hardal);
+  --hata: #ffb8a3;
+}
+.gece-yuzey, .hakkinda, .figure, .lock, .code {
+  --zemin: var(--murekkep);
+  --yazi: var(--beyaz);
+  --soluk: #a9d0d3;
+  --cizgi: #1f5763;
+  --denetim: #6fa6ae;
+  --yuzey: #123c47;
+  --vurgu: var(--hardal);
+  --iz: #37808d;             /* şema çizgisi */
+  --kagit: #fffdf4;          /* şemalardaki kâğıt */
+  --kagit-soluk: #a9bcbd;
+}
+.tezgah { color-scheme: light; --zemin: var(--hardal); --yazi: var(--murekkep); --soluk: #3d3a24; --cizgi: #b9830c; --denetim: #0b2a33; --yuzey: var(--beyaz); }
+.bayi { color-scheme: light; --zemin: var(--mercan); --yazi: var(--murekkep); --soluk: var(--murekkep); --cizgi: #a63d1e; --denetim: #0b2a33; --yuzey: var(--beyaz); }
+.dizin { color-scheme: light; --zemin: var(--camgobegi); --yazi: var(--murekkep); --soluk: #0b2a33; --cizgi: #14818d; --denetim: #0b2a33; --yuzey: var(--beyaz); }
+.sheet, .etiket, .yaprak, .gazete {
   color-scheme: light;
-  --color-ink: #06231d;
-  --color-ground: #eef5f1;
-  --color-surface: #ffffff;
-  --color-raised: #dfebe5;
-  --color-muted: #3f5a52;
-  --color-line: #c2d4cc;
-  --color-control: #5d7a70;
+  --zemin: var(--beyaz);
+  --yazi: var(--murekkep);
+  --soluk: #3f5d65;
+  --cizgi: #c9d6d7;
+  --denetim: #54747c;
+  --yuzey: #eaf1f0;
+  --hata: #a3270a;
 }
-
-/* Kontak altını yüzey */
-.contact {
-  --color-ink: #06231d;
-  --color-ground: #ffc83a;
-  --color-muted: #06231d;
-}
+.r0 { --renk: var(--tabela-0); } .r1 { --renk: var(--tabela-1); } .r2 { --renk: var(--tabela-2); }
+.r3 { --renk: var(--tabela-3); } .r4 { --renk: var(--tabela-4); } .r5 { --renk: var(--tabela-5); }
