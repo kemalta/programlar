@@ -522,7 +522,7 @@ const sayfa = () => {
         else s.yer = [yan * 0.43, 0.02, 0, min(1.04, oran * 0.58)];
       } else {
         // Yazı altta: cisim, üst çubukla yazının arasında kalan boşluğa oturur
-        const ust = 56, bos = H - 64 - kutu.height - ust - 12;
+        const ust = 56, bos = s.metin.parentElement.clientHeight - 24 - kutu.height - ust - 12;
         const y = 1 - (2 * (ust + bos / 2)) / H;
         const k = max(0.2, min(oran * 1.12, 0.95, ((bos / H) * 2 / F * 5) / (s.sekil.orta ? 1.6 : 2.65)));
         s.yer = tambur ? [0.42 / max(0.7, oran * 1.5), y, -0.6, min((bos + 40) / (H * 1.08), max(0.5, oran))] : [0, y, 0, k];
@@ -629,13 +629,7 @@ const sayfa = () => {
     return secilen;
   };
 
-  const goster = (harf) => {
-    seciliSatir = harf ? harf.satir : -1;
-    bul('#yer').textContent = harf ? `kod.js:${harf.satir + 1}` : 'kod.js';
-    bul('#satir').textContent = harf ? satirlar[harf.satir].trim() : ipucu;
-  };
-  const ipucu = matchMedia('(hover: hover)').matches ? 'Bir harfin üstüne gel, satırını gör.' : 'Bir harfe dokun, satırını gör.';
-  goster(null);
+  const goster = (harf) => { seciliSatir = harf ? harf.satir : -1; }; // aynı satırın harfleri birlikte parlar
 
   const hareketYaz = () => {
     kok.classList.toggle('hareketli', hareketli);
@@ -652,7 +646,7 @@ const sayfa = () => {
     uyandir();
   };
 
-  if (!gl) { tuval.remove(); bul('#durum').remove(); return; } // 3B açılmıyorsa sayfa düz yazı olarak okunur
+  if (!gl) { tuval.remove(); return; } // 3B açılmıyorsa sayfa düz yazı olarak okunur
   G = kur();
   hareketYaz();
   bul('#hareket').addEventListener('click', hareketDegis);
@@ -670,12 +664,12 @@ const sayfa = () => {
     el.hedef = 1;
     if (e.timeStamp - bakilan < 60) return;
     bakilan = e.timeStamp;
-    goster(e.target.closest?.('.metin, .ust, .durum, .dosyalar') ? null : harfBul(el.hx, el.hy));
+    goster(e.target.closest?.('.metin, .ust, .dosyalar') ? null : harfBul(el.hx, el.hy));
     uyandir();
   }, { passive: true });
   kok.addEventListener('pointerleave', () => { el.hedef = 0; el.hx = el.hy = 0; goster(null); uyandir(); });
   addEventListener('click', (e) => {
-    if (e.target.closest('.metin, .ust, .durum, .dosyalar')) return;
+    if (e.target.closest('.metin, .ust, .dosyalar')) return;
     const x = (e.clientX / W) * 2 - 1, y = 1 - (e.clientY / H) * 2;
     Object.assign(dalga, { x, y, yas: 0 });
     goster(harfBul(x, y));
