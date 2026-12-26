@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemal Talha Ekici: kod teması</title>
+<meta name="description" content="Kemal Talha Ekici sitesinin kod teması: programlar, sayfanın kendi kodundaki harflerle kuruluyor.">
+<meta name="theme-color" content="#1522c4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kemal Talha Ekici: kod teması">
+<meta property="og:description" content="Kemal Talha Ekici sitesinin kod teması: programlar, sayfanın kendi kodundaki harflerle kuruluyor.">
+<link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Recursive:wght,CASL@400..1000,0..1&amp;display=swap">
+<link rel="stylesheet" href="../kod/kod.css?s=9db6eb19">
+<script src="../kod/kod.js?s=0ebaa6b3" defer></script>
+</head>
+<body>
+<!-- Bu dosya araclar/uret.py ile üretilir. -->
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<canvas id="sahne" aria-hidden="true"></canvas>
+
+<header class="ust">
+<a class="ad" href="#">Kemal Talha Ekici</a>
+<nav aria-label="Ana menü">
+<a class="genis" href="#programlar">Programlar</a>
+<a class="genis" href="#hizmetler">Hizmetler</a>
+<a class="genis" href="#yapay-zeka">Yapay zekâ</a>
+<a class="genis" href="#iletisim">İletişim</a>
+<a href="../index.html">İş hanı teması</a>
+<button id="hareket" type="button" hidden><span>Hareketi kapat</span></button>
+</nav>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+<section class="durak giris" data-sekil="tambur">
+<div class="sabit"><div class="metin">
+<h1>Bu sayfa kendi kodunu okuyor.</h1>
+<p>Dönen satırlar sayfayı çalıştıran dosyanın kendisi. Kaydır: aynı harfler yazdığım programlara dönüşsün.</p>
+<div class="dugmeler">
+<button class="dugme" id="hareket-ac" type="button" hidden>Hareketi aç</button>
+<a class="dugme" id="basla" href="#kelime">Kelimeni yaz</a>
+<a class="bag" href="#programlar">Programlara git</a>
+</div>
+</div></div>
+</section>
+
+<section class="durak orta" id="kelime" data-sekil="kelime">
+<div class="sabit"><div class="metin">
+<h2><label for="yazi">Bir kelime yaz, kod onu kursun.</label></h2>
+<div class="komut"><code>yaz("</code><input id="yazi" type="text" value="merhaba" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"><code>")</code></div>
+</div></div>
+</section>
+
+<section class="durak" data-sekil="fotograf">
+<div class="sabit"><div class="metin">
+<h2>PDF ve Fotoğraf Araçları</h2>
+<p>Küçük fotoğrafı büyüt, PDF’i düzelt ya da başka biçime çevir. Dosyaların bilgisayarından çıkmaz. Kediyi netleştirmek için sayıyı artır.</p>
+<fieldset class="pencere"><legend>Kodu değiştir</legend>
+<code>netlestir({</code>
+<label><code>kat: <output>2</output></code><input type="range" name="kat" min="1" max="4" step="1" value="2" aria-label="Kaç kat netleşsin"></label>
+<code>})</code>
+</fieldset>
+<a class="dugme" href="../projeler/pdf-ve-fotograf-araclari.html">Programı incele</a>
+</div></div>
+</section>
+
+<section class="durak sol" data-sekil="takvim">
+<div class="sabit"><div class="metin">
+<h2>Son Tarih Takip</h2>
+<p>Süresi dolan her şeyi tek yerde tut, günü gelmeden haberin olsun. Takvim bugünü gösteriyor; gün ekle, yaprak değişsin.</p>
+<fieldset class="pencere"><legend>Kodu değiştir</legend>
+<code>hatirlat({</code>
+<label><code>gunSonra: <output>0</output></code><input type="range" name="gun" min="0" max="60" step="1" value="0" aria-label="Kaç gün sonra"></label>
+<code>})</code>
+</fieldset>
+<a class="dugme" href="../projeler/son-tarih-takip.html">Programı incele</a>
+</div></div>
+</section>
+
+<section class="durak" data-sekil="belge">
+<div class="sabit"><div class="metin">
+<h2>Belge Karartma</h2>
+<p>Belgeyi paylaşmadan önce kimlik no, IBAN ve telefonları geri gelmeyecek biçimde sil.</p>
+<fieldset class="pencere"><legend>Kodu değiştir</legend>
+<code>karart({</code>
+<label><code>kimlik: <output>true</output>,</code><input type="checkbox" name="kimlik" checked aria-label="Kimlik numarasını karart"></label>
+<label><code>iban: <output>true</output>,</code><input type="checkbox" name="iban" checked aria-label="IBAN’ı karart"></label>
+<label><code>telefon: <output>false</output></code><input type="checkbox" name="telefon" aria-label="Telefonu karart"></label>
+<code>})</code>
+</fieldset>
+<a class="dugme" href="../projeler/belge-karartma.html">Programı incele</a>
+</div></div>
+</section>
+
+<section class="durak sol" data-sekil="kasa">
+<div class="sabit"><div class="metin">
+<h2>Patron Özeti</h2>
+<p>Bugün ne ödenecek, kasada ne var, kim borçlu? Üçü tek ekranda.</p>
+<fieldset class="pencere"><legend>Kodu değiştir</legend>
+<code>kasa({</code>
+<label><code>elinde: <output>18</output>,</code><input type="range" name="gelir" min="1" max="25" step="1" value="18" aria-label="Elindeki para, bin lira"></label>
+<label><code>odenecek: <output>12</output></code><input type="range" name="gider" min="1" max="25" step="1" value="12" aria-label="Ödenecek para, bin lira"></label>
+<code>})</code>
+<p class="sonuc" id="kalan" role="status"></p>
+</fieldset>
+<a class="dugme" href="../projeler/patron-ozeti.html">Programı incele</a>
+</div></div>
+</section>
+
+<section class="durak" data-sekil="koli">
+<div class="sabit"><div class="metin">
+<h2>Kargo Masası</h2>
+<p>Trendyol, Hepsiburada, web siten ve Instagram. Siparişler tek listede, etiketler tek tıkta.</p>
+<fieldset class="pencere"><legend>Kodu değiştir</legend>
+<code>koli({</code>
+<label><code>kapak: <output>70</output>,</code><input type="range" name="kapak" min="0" max="130" step="1" value="70" aria-label="Kapağın açısı"></label>
+<label><code>en: <output>18</output></code><input type="range" name="en" min="10" max="24" step="1" value="18" aria-label="Kolinin eni"></label>
+<code>})</code>
+</fieldset>
+<a class="dugme" href="../projeler/kargo-masasi.html">Programı incele</a>
+</div></div>
+</section>
+
+<section class="durak sol" data-sekil="koltuk">
+<div class="sabit"><div class="metin">
+<h2>Boş Koltuk</h2>
+<p>Randevuyu hatırlatır, gelemeyeni erkenden öğrenir, boşalan saati sıradakine sorar.</p>
+<fieldset class="pencere"><legend>Kodu değiştir</legend>
+<code>koltuk({</code>
+<label><code>yatis: <output>12</output>,</code><input type="range" name="yatis" min="0" max="65" step="1" value="12" aria-label="Sırtlığın yatışı"></label>
+<label><code>yukseklik: <output>4</output></code><input type="range" name="boy" min="0" max="10" step="1" value="4" aria-label="Koltuğun yüksekliği"></label>
+<code>})</code>
+</fieldset>
+<a class="dugme" href="../projeler/bos-koltuk.html">Programı incele</a>
+</div></div>
+</section>
+
+<section class="durak" data-sekil="sunucu">
+<div class="sabit"><div class="metin">
+<h2>Sistem kurdur</h2>
+<p>Kurumsal işletmeler için yaptığım işler. Her katman altındakine yaslanır, o yüzden hepsini birlikte düşünürüm.</p>
+<fieldset class="pencere"><legend>Kodu değiştir</legend>
+<code>sunucu({</code>
+<label><code>raf: <output>6</output></code><input type="range" name="raf" min="1" max="9" step="1" value="6" aria-label="Kaç sunucu olsun"></label>
+<code>})</code>
+</fieldset>
+<a class="dugme" href="#hizmetler">Hizmetleri gör</a>
+</div></div>
+</section>
+
+<section class="dosyalar" id="programlar" aria-label="Programlar, hizmetler ve yazılar">
+<div class="panel">
+<h2>İndirebileceklerin</h2>
+<p>İndirmek için şifre gerekir, şifreyi benden iste. Kurulum ayrıntıları her programın kendi sayfasında.</p>
+<ul class="liste">
+<li><a href="../projeler/pdf-ve-fotograf-araclari.html"><b>PDF ve Fotoğraf Araçları</b><span>Fotoğraf büyütür, PDF düzenler ve çevirir</span></a></li>
+<li><a href="../projeler/son-tarih-takip.html"><b>Son Tarih Takip</b><span>Muayene, sigorta ve sözleşme hatırlatıcısı</span></a></li>
+<li><a href="../projeler/zimmet-takip.html"><b>Zimmet Takip</b><span>Eşya teslim ve iade kaydı</span></a></li>
+<li><a href="../projeler/tekstil-takip.html"><b>Tekstil Takip</b><span>Üretim, kumaş lot ve fason takibi</span></a></li>
+<li><a href="../projeler/belge-karartma.html"><b>Belge Karartma</b><span>PDF’teki kişisel bilgileri kalıcı siler</span></a></li>
+<li><a href="../projeler/zam-nobetcisi.html"><b>Zam Nöbetçisi</b><span>Tedarikçi zammı ve ürün maliyeti takibi</span></a></li>
+<li><a href="../projeler/teklif-pesinde.html"><b>Teklif Peşinde</b><span>Cevap gelmeyen teklifleri hatırlatır</span></a></li>
+<li><a href="../projeler/patron-ozeti.html"><b>Patron Özeti</b><span>Kasa, çek, senet ve nakit akışı</span></a></li>
+<li><a href="../projeler/kargo-masasi.html"><b>Kargo Masası</b><span>Bütün kanalların siparişi ve iadesi tek ekranda</span></a></li>
+<li><a href="../projeler/bos-koltuk.html"><b>Boş Koltuk</b><span>Randevu hatırlatır, iptal olan saati doldurur</span></a></li>
+<li><a href="../projeler/disk-takip.html"><b>Disk Takip</b><span>Hangi disk kimde, ne zaman alındı</span></a></li>
+</ul>
+<h2>Diğer işler</h2>
+<p>Bunların hazır indirme dosyası yok. Sayfalarından bana yazıp isteyebilirsin.</p>
+<ul class="liste">
+<li><a href="../projeler/sentinel.html"><b>Sentinel</b><span>Ağını izleyen güvenlik paneli</span></a></li>
+<li><a href="../projeler/vexoris.html"><b>VEXORIS</b><span>Siber güvenlik operasyon konsolu</span></a></li>
+<li><a href="../projeler/studymate.html"><b>StudyMate</b><span>Belgelerinden ders çalıştıran Telegram botu</span></a></li>
+<li><a href="../projeler/finanspro.html"><b>FinansPro</b><span>Ön muhasebe ve finans paneli</span></a></li>
+<li><a href="../projeler/usta-berber.html"><b>Usta Berber</b><span>Berber için online randevu</span></a></li>
+<li><a href="../projeler/lazer-randevu.html"><b>Lazer Randevu</b><span>Randevu ve otomatik hatırlatma sistemi</span></a></li>
+<li><a href="../projeler/bolge-reklam.html"><b>Bölge Reklam</b><span>Konuma göre reklam gösteren tablet kiosk</span></a></li>
+<li><a href="../projeler/kolayik-qr.html"><b>Kolayik QR</b><span>Android tabletler için tam ekran QR kiosk</span></a></li>
+<li><a href="../projeler/filament-studio.html"><b>Filament Studio</b><span>Kaydırdıkça değişen 3D konsept site</span></a></li>
+</ul>
+</div>
+<div class="yan">
+<div class="panel" id="hizmetler">
+<h2>Altı katman, tek sistem</h2>
+<ul class="liste duz">
+<li><b>Ağ ve altyapı</b><span>Ağı tasarlar, kurar ve kesinti olmadan yenisine geçiririm. Yönlendirme, VPN ve uzak erişim bu katmanda; darboğaz varsa önce ölçer, sonra değiştiririm.</span></li>
+<li><b>Sunucu ve yedekleme</b><span>Windows Server, Linux ve sanallaştırma üzerinde birbirinin aynısı, öngörülebilir ortamlar kurarım. Yedek, geri yüklenebildiği denendiğinde yedektir.</span></li>
+<li><b>Siber güvenlik</b><span>Kimin neye eriştiğini belirler, açıkta kalan yüzeyi küçültürüm. Erişim kayıtları sonradan denetlenebilir kalır.</span></li>
+<li><b>Otomasyon</b><span>Her hafta elle yapılan işi betiğe ve iş akışına dökerim. Sürümü tutulan, günlüğü okunan ve geri alınabilen işler olur.</span></li>
+<li><b>Yapay zekâ</b><span>Dil modelini kurumun kendi belgelerine bağlarım. Model yalnızca erişimine izin verilen kaynaklara bakar, mümkünse yerelde çalışır.</span></li>
+<li><b>Web ve arayüz</b><span>Hızlı açılan, klavyeyle de kullanılan ve bakımı kolay siteler ve paneller yaparım. Bu site, hareketleriyle birlikte, hazır kitaplık kullanmadan yazıldı.</span></li>
+</ul>
+</div>
+<div class="panel" id="yapay-zeka">
+<h2>Yapay zekâda ne değişti?</h2>
+<ul class="liste">
+<li><a href="../haberler/is-yerinde-yapay-zeka-kvkk.html"><b>KVKK, iş yerinde yapay zekâ kullanımını ele aldı</b><time datetime="2026-12-23">23 Aralık 2026</time></a></li>
+<li><a href="../haberler/avrupada-yapay-zeka-etiketi.html"><b>Avrupa’da yapay zekâ içeriğine etiket dönemi</b><time datetime="2026-12-23">23 Aralık 2026</time></a></li>
+<li><a href="../haberler/qwen4-35b-yerel-model.html"><b>Kendi makinende çalıştırabileceğin yeni bir açık model</b><time datetime="2026-12-23">23 Aralık 2026</time></a></li>
+<li><a href="../haberler/sifreleme-icin-ortak-uyari.html"><b>Anthropic ve OpenAI’dan şifreleme uyarısı</b><time datetime="2026-12-23">23 Aralık 2026</time></a></li>
+</ul>
+<a class="bag" href="../haberler/index.html">Bütün yazılar</a>
+</div>
+</div>
+</section>
+
+<section class="durak son" id="iletisim" data-sekil="tambur">
+<div class="sabit"><div class="metin">
+<h2>Bir şey kurmak istiyorsan yaz.</h2>
+<p>Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<a class="dugme" href="mailto:kemaltalhaekici@gmail.com">E-posta yaz</a>
+<p class="adres">kemaltalhaekici@gmail.com</p>
+<div class="dugmeler">
+<a class="bag" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a>
+<a class="bag" href="https://github.com/kemalta" rel="me">GitHub</a>
+<a class="bag" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a>
+</div>
+<p class="ozet" id="ozet"></p>
+</div></div>
+</section>
+</main>
+
+<p class="durum" id="durum"><b id="yer">kod.js</b><code id="satir">Bir harfe dokun, satırını gör.</code></p>
+</body>
+</html>
