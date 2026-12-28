@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İK Takip: Çalışan kartı, puantaj, izin ve belgeler</title>
+<meta name="description" content="Kim ne iş yapıyor, ne zaman girdi, kaç gün çalıştı? Fotoğraflı kartında yazıyor.">
+<meta name="theme-color" content="#0b2a33">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="İK Takip: Çalışan kartı, puantaj, izin ve belgeler">
+<meta property="og:description" content="Kim ne iş yapıyor, ne zaman girdi, kaç gün çalıştı? Fotoğraflı kartında yazıyor.">
+<link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Onest:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css?s=5e2b3912">
+<link rel="stylesheet" href="../css/site.css?s=673d8d57">
+<script src="../js/hazir.js?s=4c1c442d"></script>
+<script src="../js/site.js?s=03e719a7" defer></script>
+</head>
+<body>
+<!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+</svg>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<header class="top">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
+<nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
+<li><a href="../index.html#projeler">Programlar</a></li>
+<li><a href="../index.html#hizmetler">Hizmetler</a></li>
+<li><a href="../index.html#yapay-zeka">Yapay zekâ</a></li>
+<li><a href="../index.html#hakkinda">Hakkında</a></li>
+<li><a href="#iletisim">İletişim</a></li>
+</ul></nav>
+</div>
+</header>
+
+<main id="icerik" tabindex="-1">
+<section class="cephe r5" aria-labelledby="baslik">
+<div class="wrap">
+<div class="dukkan-tabela"><h1 id="baslik">İK Takip</h1></div>
+<div class="kapi-onu">
+<p class="hero-lead">Kim ne iş yapıyor, ne zaman girdi, kaç gün çalıştı? Fotoğraflı kartında yazıyor.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=%C4%B0K%20Takip%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/IK-Takip-Kur.exe.kilit" data-dosya="IK-Takip-Kur.exe" data-ad="İK Takip" aria-label="İK Takip: indir (21 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir (21 MB)</a>
+<a class="text-link" href="#kurulum">Kurulum adımları</a>
+</div>
+</div>
+<figure><div class="cerceve">
+<img src="../img/ik-takip.webp" width="1280" height="800" fetchpriority="high" alt="İK Takip çalışanlar ekranı: fotoğraflı kartlarda ad, unvan, bölüm, işe giriş tarihi ve kıdem.">
+</div>
+<figcaption>Çalışan kartları, örnek kişilerle.</figcaption></figure>
+</div>
+</section>
+
+<section class="section sheet" aria-labelledby="ozellikler">
+<div class="wrap install">
+<h2 id="ozellikler">Çalışılan günü program saysın.</h2>
+<div class="features">
+<div><h3>Çalışılan gün hazır gelir</h3><p>Hafta tatilini, resmî tatili, arifeyi ve izinleri düşer. Sen yalnız gelmeyeni işaretlersin, ay sonunda çizelge hazır olur.</p></div>
+<div><h3>Fotoğraflı çalışan kartı</h3><p>Unvan, yaptığı iş, işe giriş tarihi, kıdem ve görev geçmişi tek kartta. Sözleşmesini ve diğer dosyalarını da içine eklersin.</p></div>
+<div><h3>İzin hakkını hesaplar</h3><p>Yıllık izni kıdeme göre çıkarır, kullanılanı ve kalanı gösterir. İzin takviminde kimin ne zaman olmadığı görünür.</p></div>
+<div><h3>Belgeyi doldurur</h3><p>İzin formu, çalışma belgesi, görev tanımı ve devamsızlık tutanağı PDF olarak iner. Puantajı ve listeleri Excel olarak da alırsın.</p></div>
+<div><h3>Herkes kendi şifresiyle girer</h3><p>Yönetici, İK sorumlusu ve görüntüleyen ayrı yetkiyle çalışır. Boşta kalan ekran kendini kilitler.</p></div>
+</div>
+</div>
+</section>
+<div class="section ek-goruntu">
+<figure class="wrap second-shot">
+<img src="../img/ik-takip-kart.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Bir çalışanın kartı: unvan, yaptığı iş, işe giriş tarihi, çalıştığı gün sayısı, kıdem ve kalan yıllık izin.">
+<figcaption>İşe girişten bugüne çalışılan gün, kartın en üstünde.</figcaption>
+</figure>
+<figure class="wrap second-shot">
+<img src="../img/ik-takip-puantaj.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Aylık puantaj çizelgesi: günlerin yanında çalışılan gün, izin, rapor ve devamsızlık toplamları.">
+<figcaption>Aylık çizelge PDF ya da Excel olarak iner.</figcaption>
+</figure>
+</div>
+<section class="section" id="kurulum" aria-labelledby="kurulum-baslik">
+<div class="wrap install">
+<div>
+<h2 id="kurulum-baslik">Kurulum</h2>
+<dl class="facts">
+<div><dt>Durum</dt><dd>Sürüm 1.0</dd></div>
+<div><dt>Çalıştığı yer</dt><dd>Windows</dd></div>
+<div><dt>Teknoloji</dt><dd>Python, SQLite, WebView2</dd></div>
+</dl>
+</div>
+<div class="install-body">
+<p>İndirdiğin dosyaya çift tıkla. Yönetici izni istemeden kurulur, masaüstüne kısayol koyar ve açılır. İlk açılışta şirket adını ve yönetici şifreni yazarsın; ekranda çıkan kurtarma kodunu sakla. Çalışan listen Excel’deyse toplu alabilirsin.</p>
+<div><h3>Bilmen gerekenler</h3>
+<ul class="needs">
+<li>Windows 10 ya da 11. WebView2 eksikse kurulum haber verir ve Microsoft’un sayfasını açar</li>
+<li>Maaş ve bordro hesaplamaz, hiçbir ekranında para bilgisi yoktur</li>
+<li>Tek bilgisayarda çalışır, aynı listeyi birden çok bilgisayar ortak kullanamaz</li>
+<li>Kayıtların yalnızca senin bilgisayarında durur, program internete bağlanmaz. Her gün kendiliğinden yedek alır, son 10 yedeği saklar</li>
+<li>Şifre programa girişi korur, bilgisayardaki veri dosyasını şifrelemez</li>
+<li>2028 ve sonrasının Ramazan ve Kurban Bayramı tarihlerini Ayarlar’dan sen girersin, eksikse program uyarır</li>
+<li>İzin hesabı İş Kanunu’nun genel kurallarına göredir. Bordroya geçmeden önce muhasebecinle karşılaştır</li>
+<li>Dosya imzalı değil. Windows “kişisel bilgisayarınızı korudu” derse Ek bilgi, sonra Yine de çalıştır’a bas</li>
+</ul></div>
+<div><h3>Dosyanın SHA-256 özeti</h3><p class="hash">2caaa0a0d381898b5ae048d3217a05d4ad2be452142d6f7e682937a58cdc0a03</p></div>
+</div>
+</div>
+</section>
+
+<nav class="komsular" aria-label="Diğer programlar"><div class="wrap pager">
+<a href="disk-takip.html"><span class="muted">Önceki</span><span class="pager-name">Disk Takip</span></a>
+<a href="sentinel.html"><span class="muted">Sonraki</span><span class="pager-name">Sentinel</span></a>
+</div></nav>
+</main>
+
+<footer class="kapanis" id="iletisim">
+<div class="sabit">
+<div class="wrap son">
+<div class="etiket yaz">
+<h2>Bir şey kurmak istiyorsan yaz.</h2>
+<p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
+<ul class="hesaplar">
+<li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
+<li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
+<li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+</ul>
+</div>
+</div>
+<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
+</div>
+</footer>
+<p class="sr-only" role="status" data-status></p>
+</body>
+</html>
