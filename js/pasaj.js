@@ -386,6 +386,26 @@
       for (const x of [-0.28, 0, 0.28]) b.at(chain(T(x, 0.15, -0.15), RZ(-x * 0.6)), () => b.cyl(0, 0, 0, 0.02, 0.5, C.dark, { seg: 10 }));
       b.box(0, 0.26, 0.02, 0.5, 0.12, 0.3, color.hardal, { r: 0.02, mat: GLOSS });
     },
+    // Alet çantası, içinden çıkan anahtar ve tornavida, önünde kapağı açılmış telefon
+    servis(b) {
+      b.shadow(0, 0, -0.08, 0.44, 0.34);
+      b.box(0, 0.15, -0.1, 0.68, 0.28, 0.34, color.mercan, { r: 0.03, mat: GLOSS });
+      b.box(0, 0.3, -0.1, 0.7, 0.04, 0.36, C.dark, { r: 0.01 });
+      for (const x of [-0.2, 0.2]) b.box(x, 0.24, 0.075, 0.08, 0.09, 0.02, C.steel, { mat: METAL });
+      b.tube([[-0.2, 0.3, -0.1], [-0.19, 0.46, -0.1], [0.19, 0.46, -0.1], [0.2, 0.3, -0.1]], 0.022, C.dark, { seg: 8 });
+      b.at(chain(T(0.12, 0.3, -0.18), RZ(-0.3)), () => {
+        b.box(0, 0.22, 0, 0.055, 0.44, 0.025, C.steel, { mat: METAL });
+        b.at(T(0, 0.5, 0), () => b.tube(Array.from({ length: 13 }, (_, i) => { const a = (125 + i * 24.2) * DEG; return [Math.cos(a) * 0.075, Math.sin(a) * 0.075, 0]; }), 0.026, C.steel, { seg: 8, mat: METAL }));
+      });
+      b.at(chain(T(-0.14, 0.3, -0.18), RZ(0.22)), () => { b.cyl(0, 0, 0, 0.012, 0.24, C.steel, { seg: 8, mat: METAL }); b.cyl(0, 0.22, 0, 0.038, 0.2, color.hardal, { seg: 10, mat: GLOSS }); });
+      b.at(chain(T(0.16, 0.012, 0.26), RY(-0.35)), () => {
+        b.box(0, 0.015, 0, 0.17, 0.025, 0.32, C.dark, { r: 0.02, mat: GLOSS });
+        b.box(0, 0.032, 0.04, 0.12, 0.012, 0.16, lin('#2d7a5c'));
+        b.box(0.03, 0.036, -0.1, 0.06, 0.014, 0.06, C.gold, { mat: METAL });
+        b.box(-0.03, 0.04, 0.05, 0.03, 0.01, 0.03, lin('#6bffb0'), { mat: LED });
+      });
+      b.at(chain(T(-0.12, 0.012, 0.28), RY(0.4)), () => { b.box(0, 0.012, 0, 0.17, 0.02, 0.32, C.steel, { r: 0.02, mat: GLOSS }); b.grid([-0.07, 0.024, 0.14], [0.14, 0, 0], [0, 0, -0.28], [0, 1, 0], lin('#8fe0e6'), { mat: LAMP }); });
+    },
     paket(b) {
       b.shadow(0, 0, 0, 0.46, 0.38);
       [[signs[1], -0.14, 0, 0.42], [color.hardal, 0.2, 0, 0.3], [color.mercan, -0.1, 0.42, 0.28]].forEach(([c, x, y, s], i) => b.at(chain(T(x, y, i === 1 ? 0.12 : -0.08), RY(0.2 * (i - 1))), () => { b.box(0, s / 2, 0, s, s, s, c, { r: 0.02 }); b.box(0, s / 2, 0, s * 0.16, s + 0.01, s + 0.01, C.white, { r: 0 }); b.box(0, s / 2, 0, s + 0.01, s + 0.01, s * 0.16, C.white, { r: 0 }); }));
@@ -486,7 +506,7 @@
       if (s.images.length) {
         b.at(screen, () => { b.box(0, 0, -0.05, 1.98, 1.27, 0.07, C.dark, { r: 0.03, mat: GLOSS }); b.box(0, -0.78, -0.08, 0.3, 0.32, 0.06, C.dark); });
         b.shadow(X(1.02), 0.55, -0.78, 0.9, 0.45, 0.4);
-        screens.push({ m: chain(world, screen, T(0, 0, -0.012)), w: 1.88, h: 1.175, shop: s, tex: [], on: 0, turn: 0 });
+        screens.push({ m: chain(world, screen, T(0, 0, -0.012)), w: 1.88, h: 1.175, shop: s, tex: [], face: [0, 1], on: 0, turn: 0 });
       }
       b.at(chain(T(X(s.images.length ? -0.24 : 0.7), 0.55, -0.42), S(s.images.length ? 0.86 : 1.5), RY(m * 0.32)), () => (things[s.kind] || things.paket)(b));
 
@@ -1074,7 +1094,7 @@ void main(){ float y=(vU.y-uLens.y)/uLens.x; float t=clamp(y*.95+.02,0.,1.); vec
         gl.useProgram(glass.p); gl.bindVertexArray(null);
         gl.uniformMatrix4fv(glass.at.uV, false, VP); gl.uniform1f(glass.at.uMirror, flip); gl.uniform3fv(glass.at.uEye, [c.pos[0], c.pos[1] * flip, c.pos[2]]); gl.uniform4fv(glass.at.uFog, fog); gl.uniform1i(glass.at.uImage, 0); gl.activeTexture(gl.TEXTURE0);
         for (const s of screens) {
-          const back = Math.cos(s.turn * Math.PI) < 0; const img = s.tex[back ? 1 : 0];
+          const back = Math.cos(s.turn * Math.PI) < 0; const img = s.tex[s.face[back ? 1 : 0]];
           gl.uniformMatrix4fv(glass.at.uM, false, chain(s.m, RX(s.turn * Math.PI), S(s.w, s.h, 1)));
           gl.uniform1f(glass.at.uHave, img?.t ? 1 : 0); gl.uniform1f(glass.at.uFlip, back ? 1 : 0); gl.uniform3fv(glass.at.uTint, blend(s.shop.tint, C.white, 0.75));
           gl.bindTexture(gl.TEXTURE_2D, img?.t || sheetTexture); gl.uniform4fv(glass.at.uCrop, img?.crop || [1, 1, 0, 0]);
@@ -1104,7 +1124,7 @@ void main(){ float y=(vU.y-uLens.y)/uLens.x; float t=clamp(y*.95+.02,0.,1.); vec
   // Görüntüler yaklaştıkça yüklenir
   function feed(s) {
     s.shop.images.forEach((src, i) => {
-      if (s.tex[i]) return;
+      if (s.tex[i] || !s.face.includes(i)) return; // yalnız panonun iki yüzündekiler
       const slot = s.tex[i] = {};
       const img = new Image();
       img.src = src;
@@ -1235,7 +1255,7 @@ void main(){ float y=(vU.y-uLens.y)/uLens.x; float t=clamp(y*.95+.02,0.,1.); vec
     if (hash === '' || hash === '#') return 0;
     const el = document.getElementById(decodeURIComponent(hash.slice(1)));
     if (!el) return null;
-    const i = shops.findIndex((x) => x.el === el); const f = floors.findIndex((x) => x.el === el);
+    const i = shops.findIndex((x) => x.el.contains(el)); const f = floors.findIndex((x) => x.el === el);
     if (i >= 0) return stops[shopStop(i).stop].y;
     if (f >= 0) return stops[plates.find((p) => p.floor === f).stop].y;
     const top = el.getBoundingClientRect().top + scrollY;
@@ -1246,11 +1266,17 @@ void main(){ float y=(vU.y-uLens.y)/uLens.x; float t=clamp(y*.95+.02,0.,1.); vec
   window.pasaj = {
     walk,
     /** Aranan işe uyan dükkânın tabelası yanar. */
-    light(id) { hot = id ? shops.findIndex((x) => x.el.id === id) + 1 : 0; if (walk) wake(); else still_(); },
+    light(id) { const el = id && document.getElementById(id); hot = el ? shops.findIndex((x) => x.el.contains(el)) + 1 : 0; if (walk) wake(); else still_(); },
     go(hash, after) { const y = walk ? target(hash) : null; if (y === null) return false; go(y, after); return true; },
     durak: (i) => stops[i]?.y ?? 0,
     get olcu() { return { ucgen: total, ratio, en: canvas.width, boy: canvas.height, raf: shelves.at(-1) }; },
-    show(id, src) { const g = screens.find((x) => x.shop.el.id === id); if (g) { const i = g.shop.images.findIndex((x) => x.endsWith(`/${src}`)); if (i >= 0) g.on = i; } },
+    /** Dükkânın panosu döner, arka yüzünden istenen programın görüntüsü çıkar. */
+    show(el, src) {
+      const g = screens.find((x) => x.shop.el.contains(el));
+      const i = g ? g.shop.images.findIndex((x) => x.endsWith(`/${src}`)) : -1;
+      if (i < 0 || g.face[g.on] === i) return;
+      g.on = 1 - g.on; g.face[g.on] = i; feed(g); wake();
+    },
   };
 
   function listen() {
@@ -1265,10 +1291,9 @@ void main(){ float y=(vU.y-uLens.y)/uLens.x; float t=clamp(y*.95+.02,0.,1.); vec
       const hash = a.getAttribute('href'); const y = target(hash);
       if (y === null) return;
       e.preventDefault();
-      if (a.dataset.gorsel) window.pasaj.show(hash.slice(1), a.dataset.gorsel);
       history.pushState(null, '', hash === '#' ? location.pathname : hash);
       const el = document.getElementById(hash.slice(1));
-      go(y, () => { const h = el && ($('h3 a', el) || el.querySelector('h2')); if (h) { if (!h.matches('a')) h.tabIndex = -1; h.focus({ preventScroll: true }); } });
+      go(y, () => { const h = el && ((el.matches('.mal') && $('.mal-ad', el)) || $('h3 a', el) || el.querySelector('h3, h2')); if (h) { if (!h.matches('a')) h.tabIndex = -1; h.focus({ preventScroll: true }); } });
     });
     addEventListener('popstate', () => { const y = target(location.hash); if (y !== null) { jump(y); s = place(y); wake(); } });
     // Klavyeyle gelen odak, görünmeyen bir levhadaysa oraya yürünür
@@ -1279,6 +1304,8 @@ void main(){ float y=(vU.y-uLens.y)/uLens.x; float t=clamp(y*.95+.02,0.,1.); vec
       jump(y); s = place(y); wake();
     });
     canvasClick();
+    // Raftaki programın üstüne gelince panoda onun görüntüsü çıkar
+    for (const row of $$('.dukkan [data-gorsel]')) for (const when of ['pointerenter', 'focusin']) row.addEventListener(when, () => window.pasaj.show(row, row.dataset.gorsel));
   }
   // Vitrine tıklayan programın sayfasına gider
   function canvasClick() {
@@ -1286,7 +1313,7 @@ void main(){ float y=(vU.y-uLens.y)/uLens.x; float t=clamp(y*.95+.02,0.,1.); vec
     stage?.addEventListener('click', (e) => {
       if (e.target.closest('.etiket, .pano, nav, a, button') || front < 0) return;
       const left = shops[front].side < 0;
-      if (W / H < 0.95 ? e.clientY < H * 0.55 : left ? e.clientX < W * 0.6 : e.clientX > W * 0.4) $('h3 a', shops[front].el).click();
+      if (W / H < 0.95 ? e.clientY < H * 0.55 : left ? e.clientX < W * 0.6 : e.clientX > W * 0.4) $('.mal-ad, h3 a', shops[front].el).click();
     });
   }
 

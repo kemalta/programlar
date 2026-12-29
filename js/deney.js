@@ -61,7 +61,7 @@
       const place = found ? found.yer : '#iletisim';
       if (!place.startsWith('#')) { location.href = place; return; }
       const section = document.getElementById(place.slice(1));
-      const arrive = () => { window.pasaj?.light(null); (section.querySelector('.btn-primary, .mail') ?? section).focus({ preventScroll: true }); };
+      const arrive = () => { window.pasaj?.light(null); (section.querySelector('[data-kilit], .btn-primary, .mail') ?? section).focus({ preventScroll: true }); };
       if (window.pasaj?.walk && window.pasaj.go(place, arrive)) { history.pushState(null, '', place); return; }
       section.scrollIntoView();
       arrive();
