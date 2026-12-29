@@ -143,7 +143,8 @@
 
   // Hareket tercihini js/hazir.js sayfa çizilmeden uygular; ziyaretçi düğmeyle değiştirebilir.
   const still = document.documentElement.classList.contains('still');
-  if (document.querySelector('.giris')) addMotionButton();
+  const slot = document.querySelector('[data-hareket]'); // kurumsal temada düğme sayfanın altındadır
+  if (document.querySelector('.giris') || (slot && document.querySelector('.sema'))) addMotionButton();
 
   function addMotionButton() {
     const item = document.createElement('li');
@@ -156,8 +157,8 @@
       location.reload();
     });
     item.append(button);
-    document.querySelector('.nav ul').append(item);
-    if (!still || document.documentElement.classList.contains('cerceveli')) return; // 3B açılamayan yerde öneri de yok
+    (slot ?? document.querySelector('.nav ul')).append(item);
+    if (slot || !still || document.documentElement.classList.contains('cerceveli')) return; // 3B açılamayan yerde öneri de yok
     // Hareketi işletim sistemi kapattıysa ziyaretçi 3B yürüyüşten haberdar olsun; açmak ona kalır
     const offer = Object.assign(document.createElement('button'), { type: 'button', className: 'btn yuruyus-ac', textContent: '3B yürüyüşü aç' });
     offer.addEventListener('click', () => { scrollTo({ top: 0, behavior: 'instant' }); button.click(); }); // yürüyüş kapıdan başlasın

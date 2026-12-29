@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sentinel: Ağını izleyen güvenlik paneli</title>
-<meta name="description" content="Ağına hangi cihaz bağlı, kim kiminle konuşuyor, hangisi tuhaf davranıyor, tarayıcıdan görürsün.">
-<meta name="theme-color" content="#0b2a33">
+<meta name="description" content="Ağındaki cihazları ve trafiği izler, şüpheli durumda uyarı açar.">
+<meta name="theme-color" content="#74112f">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Sentinel: Ağını izleyen güvenlik paneli">
-<meta property="og:description" content="Ağına hangi cihaz bağlı, kim kiminle konuşuyor, hangisi tuhaf davranıyor, tarayıcıdan görürsün.">
+<meta property="og:description" content="Ağındaki cihazları ve trafiği izler, şüpheli durumda uyarı açar.">
 <link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Onest:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="../css/tokens.css?s=5e2b3912">
-<link rel="stylesheet" href="../css/site.css?s=673d8d57">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../css/kurumsal.css?s=204a61c0">
+<link rel="stylesheet" href="../css/sema.css?s=effa5513">
 <script src="../js/hazir.js?s=4c1c442d"></script>
-<script src="../js/site.js?s=03e719a7" defer></script>
+<script src="../js/site.js?s=ea3dcc72" defer></script>
+<script src="../js/kurumsal.js?s=41c24c04" defer></script>
 </head>
 <body>
 <!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
@@ -31,9 +32,9 @@
 </svg>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
-<header class="top">
-<div class="wrap nav">
-<a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
+<header class="cubuk">
+<div class="wrap cubuk-ic">
+<a class="marka" href="../index.html">Kemal Talha Ekici</a>
 <nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
 <li><a href="../index.html#projeler">Programlar</a></li>
 <li><a href="../index.html#hizmetler">Hizmetler</a></li>
@@ -41,59 +42,85 @@
 <li><a href="../index.html#hakkinda">Hakkında</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul></nav>
+<details class="tema"><summary>Tema<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><ul aria-label="Site teması">
+<li><a href="../index.html" aria-current=true>Kurumsal</a></li>
+<li><a href="../han/index.html">İş hanı</a></li>
+<li><a href="../kod/index.html">Kod</a></li>
+</ul></details>
 </div>
 </header>
 
 <main id="icerik" tabindex="-1">
-<section class="cephe r0" aria-labelledby="baslik">
+<section class="alan-bordo program-ust masali" aria-labelledby="baslik">
 <div class="wrap">
-<div class="dukkan-tabela"><h1 id="baslik">Sentinel</h1></div>
-<div class="kapi-onu">
-<p class="hero-lead">Ağına hangi cihaz bağlı, kim kiminle konuşuyor, hangisi tuhaf davranıyor, tarayıcıdan görürsün.</p>
-<div class="hero-actions">
+<p class="yer"><a href="../index.html#diger">Programlar</a></p>
+<h1 id="baslik">Sentinel</h1>
+<div class="program-ust-ic">
+<p class="giris-metni">Ağına hangi cihaz bağlı, kim kiminle konuşuyor, hangisi tuhaf davranıyor, tarayıcıdan görürsün.</p>
+<div class="dugmeler">
 <a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=Sentinel%3A%20bilgi"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Bilgi iste</a>
-<a class="text-link" href="#kurulum">Kurulum adımları</a>
+<a class="btn" href="#kurulum">Kurulumu oku</a>
 </div>
 </div>
-<figure><div class="cerceve">
+</div>
+</section>
+<div class="wrap ilk-goruntu"><figure class="goruntu">
 <img src="../img/sentinel.webp" width="1280" height="846" fetchpriority="high" alt="Genel Bakış ekranı: işlenen paket, çevrimiçi cihaz ve alarm sayıları, altında kaynak ve hedef adresleriyle canlı trafik listesi.">
-</div>
-<figcaption>Ağdaki trafik canlı akar, her adresin bölgesi yanında yazar. Örnek verilerle.</figcaption></figure>
+<figcaption>Ağdaki trafik canlı akar, her adresin bölgesi yanında yazar. Örnek verilerle.</figcaption>
+</figure></div>
+
+<section class="bolum">
+<div class="wrap amac">
+<div><h2>Hangi sorunu çözer?</h2><p>Ağa kimin bağlandığı çoğu ofiste ancak sorun çıkınca araştırılır. Sentinel cihazları, açık portları ve bağlantıları sürekli kaydeder; yeni bir cihaz ya da port taraması şüphesi olduğunda haber verir. Yapay zekâ yardımcısı kayıtları kendi bilgisayarında özetler.</p></div>
+<div><h2>Kime uygun?</h2><p>Kendi ağını izlemek isteyen ofisler ve bilgi işlem sorumluları.</p></div>
 </div>
 </section>
 
-<section class="section sheet" aria-labelledby="ozellikler">
-<div class="wrap install">
+<section class="bolum alan-gri" aria-labelledby="adimlar-baslik">
+<div class="wrap iki">
+<h2 id="adimlar-baslik">Nasıl kullanılır?</h2>
+<ol class="adimlar">
+<li><p>İzleyeceğin ağları tanımla.</p></li>
+<li><p>Cihazları ve canlı trafiği tarayıcıdan izle.</p></li>
+<li><p>Uyarıyı önem derecesine göre aç ve incele.</p></li>
+<li><p>Dönem raporunu PDF ya da CSV olarak al.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="bolum" aria-labelledby="ozellikler">
+<div class="wrap">
 <h2 id="ozellikler">Ağında olan biteni gör.</h2>
-<div class="features">
+<div class="ozellikler">
 <div><h3>Cihazları bulur</h3><p>Ağdaki cihazları, üreticilerini ve açık portlarını listeler. Tarama yalnızca tanımladığın ağlarda çalışır.</p></div>
 <div><h3>Trafiği canlı gösterir</h3><p>Hangi adresin nereye bağlandığını tabloda ve ağ haritasında izlersin. Bir IP’nin geçmişini ayrıca ararsın.</p></div>
 <div><h3>Şüpheli durumda uyarır</h3><p>Yeni bir cihaz bağlanınca, port taraması şüphesinde ya da misafir ağından ofise erişim olunca kayıt açar.</p></div>
 <div><h3>Yapay zekâ bilgisayarında çalışır</h3><p>Kayıtları Ollama ile özetler ve sorularını yanıtlar. Dönem raporunu PDF ya da CSV olarak alırsın.</p></div>
 </div>
-</div>
-</section>
-<div class="section ek-goruntu">
-<figure class="wrap second-shot">
+<div class="goruntuler">
+<figure class="goruntu">
 <img src="../img/sentinel-cihazlar.webp" width="1280" height="846" loading="lazy" decoding="async" alt="Cihazlar ekranı: ağdaki cihazların IP ve MAC adresi, üreticisi, bölgesi ve açık portları.">
 <figcaption>Ağdaki cihazlar ve açık portları. Örnek verilerle.</figcaption>
 </figure>
-<figure class="wrap second-shot">
+<figure class="goruntu">
 <img src="../img/sentinel-tehditler.webp" width="1280" height="846" loading="lazy" decoding="async" alt="Tehdit Kaydı ekranı: port taraması şüphesi, ağa yeni katılan cihaz ve misafir ağından ofis ağına erişim uyarıları.">
 <figcaption>Uyarılar önem derecesine göre süzülür. Örnek verilerle.</figcaption>
 </figure>
 </div>
-<section class="section" id="kurulum" aria-labelledby="kurulum-baslik">
-<div class="wrap install">
+</div>
+</section>
+
+<section class="bolum" id="kurulum" aria-labelledby="kurulum-baslik">
+<div class="wrap iki">
 <div>
 <h2 id="kurulum-baslik">Kurulum</h2>
-<dl class="facts">
+<dl class="kunye">
 <div><dt>Durum</dt><dd>Geliştiriliyor, herkese açık indirmesi yok</dd></div>
 <div><dt>Çalıştığı yer</dt><dd>Windows</dd></div>
 <div><dt>Teknoloji</dt><dd>Python, Flask, Scapy, Nmap, SQLite, Ollama</dd></div>
 </dl>
 </div>
-<div class="install-body">
+<div class="kurulum">
 <p>Sentinel lisans anahtarıyla çalışır ve şu an herkese açık indirilmiyor. Bilgi almak için bana yaz.</p>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
@@ -107,27 +134,31 @@
 </div>
 </section>
 
-<nav class="komsular" aria-label="Diğer programlar"><div class="wrap pager">
-<a href="musteri-haritasi.html"><span class="muted">Önceki</span><span class="pager-name">Müşteri Haritası</span></a>
-<a href="vexoris.html"><span class="muted">Sonraki</span><span class="pager-name">VEXORIS</span></a>
-</div></nav>
-</main>
-
-<footer class="kapanis" id="iletisim">
-<div class="sabit">
-<div class="wrap son">
-<div class="etiket yaz">
-<h2>Bir şey kurmak istiyorsan yaz.</h2>
-<p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
-<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
-<ul class="hesaplar">
-<li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
-<li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
-<li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+<section class="bolum alan-gri" aria-labelledby="benzer-baslik">
+<div class="wrap iki">
+<h2 id="benzer-baslik">Ağ ve güvenlik: diğer programlar</h2>
+<ul class="kisa-liste">
+<li><a href="vexoris.html"><b>VEXORIS</b><span>Yetkili güvenlik taramalarını proje kapsamıyla sınırlar ve kayda geçirir.</span></a></li>
 </ul>
 </div>
+</section>
+</main>
+
+<footer class="alan-bordo iletisim" id="iletisim">
+<div class="wrap iletisim-ic">
+<h2>Bir şey kurmak istiyorsan yaz.</h2>
+<div>
+<p>Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
 </div>
-<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
+</div>
+<div class="wrap dip">
+<p>© 2026 Kemal Talha Ekici</p>
+<ul data-hareket>
+<li><a href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
+<li><a href="https://github.com/kemalta" rel="me">GitHub</a></li>
+<li><a href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+</ul>
 </div>
 </footer>
 <p class="sr-only" role="status" data-status></p>

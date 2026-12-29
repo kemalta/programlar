@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Müşteri Haritası: Haritada potansiyel müşteri bulma</title>
-<meta name="description" content="Haritada bir yer ve yarıçap seç. Web sitesi ya da sosyal medyası görünmeyen işletmeleri, telefonları ve olası ihtiyaçlarıyla listeler.">
-<meta name="theme-color" content="#0b2a33">
+<meta name="description" content="Seçtiğin bölgede hizmetine ihtiyacı olabilecek işletmeleri bulur ve puanlar.">
+<meta name="theme-color" content="#74112f">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Müşteri Haritası: Haritada potansiyel müşteri bulma">
-<meta property="og:description" content="Haritada bir yer ve yarıçap seç. Web sitesi ya da sosyal medyası görünmeyen işletmeleri, telefonları ve olası ihtiyaçlarıyla listeler.">
+<meta property="og:description" content="Seçtiğin bölgede hizmetine ihtiyacı olabilecek işletmeleri bulur ve puanlar.">
 <link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Onest:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="../css/tokens.css?s=5e2b3912">
-<link rel="stylesheet" href="../css/site.css?s=673d8d57">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../css/kurumsal.css?s=204a61c0">
+<link rel="stylesheet" href="../css/sema.css?s=effa5513">
 <script src="../js/hazir.js?s=4c1c442d"></script>
-<script src="../js/site.js?s=03e719a7" defer></script>
+<script src="../js/site.js?s=ea3dcc72" defer></script>
+<script src="../js/kurumsal.js?s=41c24c04" defer></script>
 </head>
 <body>
 <!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
@@ -31,9 +32,9 @@
 </svg>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
-<header class="top">
-<div class="wrap nav">
-<a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
+<header class="cubuk">
+<div class="wrap cubuk-ic">
+<a class="marka" href="../index.html">Kemal Talha Ekici</a>
 <nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
 <li><a href="../index.html#projeler">Programlar</a></li>
 <li><a href="../index.html#hizmetler">Hizmetler</a></li>
@@ -41,60 +42,87 @@
 <li><a href="../index.html#hakkinda">Hakkında</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul></nav>
+<details class="tema"><summary>Tema<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><ul aria-label="Site teması">
+<li><a href="../index.html" aria-current=true>Kurumsal</a></li>
+<li><a href="../han/index.html">İş hanı</a></li>
+<li><a href="../kod/index.html">Kod</a></li>
+</ul></details>
 </div>
 </header>
 
 <main id="icerik" tabindex="-1">
-<section class="cephe r1" aria-labelledby="baslik">
+<section class="alan-bordo program-ust masali" aria-labelledby="baslik">
 <div class="wrap">
-<div class="dukkan-tabela"><h1 id="baslik">Müşteri Haritası</h1></div>
-<div class="kapi-onu">
-<p class="hero-lead">Haritada bir yer ve yarıçap seç. Web sitesi ya da sosyal medyası görünmeyen işletmeleri, telefonları ve olası ihtiyaçlarıyla listeler.</p>
-<div class="hero-actions">
+<p class="yer"><a href="../index.html#projeler">Programlar</a></p>
+<h1 id="baslik">Müşteri Haritası</h1>
+<div class="program-ust-ic">
+<p class="giris-metni">Haritada bir yer ve yarıçap seç. Web sitesi ya da sosyal medyası görünmeyen işletmeleri, telefonları ve olası ihtiyaçlarıyla listeler.</p>
+<div class="dugmeler">
 <a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=M%C3%BC%C5%9Fteri%20Haritas%C4%B1%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Musteri-Haritasi-Kur.exe.kilit" data-dosya="Musteri-Haritasi-Kur.exe" data-ad="Müşteri Haritası" aria-label="Müşteri Haritası: indir (21 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir (21 MB)</a>
-<a class="text-link" href="#kurulum">Kurulum adımları</a>
+<a class="btn" href="#kurulum">Kurulumu oku</a>
 </div>
 </div>
-<figure><div class="cerceve">
+</div>
+</section>
+<div class="wrap ilk-goruntu"><figure class="goruntu">
 <img src="../img/musteri-haritasi.webp" width="1280" height="800" fetchpriority="high" alt="Müşteri Haritası arama sonucu: solda puanlı işletme listesi, sağda haritada yarıçap çemberi ve işletme işaretleri.">
-</div>
-<figcaption>500 metre içindeki işletmeler, örnek kayıtlarla.</figcaption></figure>
+<figcaption>500 metre içindeki işletmeler, örnek kayıtlarla.</figcaption>
+</figure></div>
+
+<section class="bolum">
+<div class="wrap amac">
+<div><h2>Hangi sorunu çözer?</h2><p>Yeni müşteri aramak, sokak sokak işletme listesi çıkarmak ve her birinin sitesine tek tek bakmak demektir. Müşteri Haritası seçtiğin yarıçaptaki işletmeleri listeler, sitelerini açıp denetler ve kiminle neden konuşacağını yazar. Aramayı ve mesajı sen yaparsın.</p></div>
+<div><h2>Kime uygun?</h2><p>Web, sosyal medya, reklam ve bilişim hizmeti satan ajanslar ve serbest çalışanlar.</p></div>
 </div>
 </section>
 
-<section class="section sheet" aria-labelledby="ozellikler">
-<div class="wrap install">
+<section class="bolum alan-gri" aria-labelledby="adimlar-baslik">
+<div class="wrap iki">
+<h2 id="adimlar-baslik">Nasıl kullanılır?</h2>
+<ol class="adimlar">
+<li><p>Sattığın hizmetleri seç.</p></li>
+<li><p>Haritada bir yere tıkla, yarıçapı ve iş türünü belirle.</p></li>
+<li><p>Puanı yüksek işletmenin dosyasını aç, neye ihtiyacı olabileceğini oku.</p></li>
+<li><p>Ara, sonucu ve sonraki arama gününü yaz.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="bolum" aria-labelledby="ozellikler">
+<div class="wrap">
 <h2 id="ozellikler">Kimi arayacağını haritadan seç.</h2>
-<div class="features">
+<div class="ozellikler">
 <div><h3>Yarıçapı ve işi sen seçersin</h3><p>250 metreden 10 kilometreye kadar arar. İstersen yalnız kuaför, restoran ya da oto tamir gibi belli işlere bakar.</p></div>
 <div><h3>Web sitesini gerçekten kontrol eder</h3><p>En umutlu işletmelerin sitesini açıp bakar: çalışıyor mu, telefona uyuyor mu, eski mi kalmış?</p></div>
 <div><h3>Kime önce gideceğini gösterir</h3><p>Her işletmeye puan verir ve nedenini yazar. Sattığın hizmetlere göre olası ihtiyaçlarını sıralar.</p></div>
 <div><h3>Konuşmanı hazırlar</h3><p>Telefon konuşması, WhatsApp ve e-posta metni hazır gelir. Okur, düzeltir, kendin gönderirsin.</p></div>
 <div><h3>Kimi aradığını unutmazsın</h3><p>Durum, not ve sonraki arama gününü yazarsın. Listeyi Excel’e, işletme dosyasını PDF’e aktarırsın.</p></div>
 </div>
-</div>
-</section>
-<div class="section ek-goruntu">
-<figure class="wrap second-shot">
+<div class="goruntuler">
+<figure class="goruntu">
 <img src="../img/musteri-haritasi-dosya.webp" width="1280" height="800" loading="lazy" decoding="async" alt="İşletme dosyası: telefon, e-posta, adres, arama düğmeleri ve web sitesi kontrolünün sonucu.">
 <figcaption>İşletme dosyası: iletişim, dijital durum, ihtiyaçlar ve hazır metinler.</figcaption>
 </figure>
-<figure class="wrap second-shot">
+<figure class="goruntu">
 <img src="../img/musteri-haritasi-takip.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Takip ekranı: aranan, ilgilenen, teklif verilen ve müşteri olan işletmeler, sonraki arama günü ve son notla.">
 <figcaption>Kim arandı, sırada kim var?</figcaption>
 </figure>
 </div>
-<section class="section" id="kurulum" aria-labelledby="kurulum-baslik">
-<div class="wrap install">
+</div>
+</section>
+
+<section class="bolum" id="kurulum" aria-labelledby="kurulum-baslik">
+<div class="wrap iki">
 <div>
 <h2 id="kurulum-baslik">Kurulum</h2>
-<dl class="facts">
+<dl class="kunye">
 <div><dt>Durum</dt><dd>Sürüm 1.0</dd></div>
 <div><dt>Çalıştığı yer</dt><dd>Windows</dd></div>
+<div><dt>Dosya boyutu</dt><dd>21 MB</dd></div>
 <div><dt>Teknoloji</dt><dd>Python, SQLite, WebView2, Leaflet</dd></div>
 </dl>
 </div>
-<div class="install-body">
+<div class="kurulum">
 <p>İndirdiğin dosyaya çift tıkla. Yönetici izni istemeden kurulur, masaüstüne kısayol koyar ve açılır. İlk açılışta sattığın hizmetleri seç, sonra haritada bir yere tıkla.</p>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
@@ -112,27 +140,33 @@
 </div>
 </section>
 
-<nav class="komsular" aria-label="Diğer programlar"><div class="wrap pager">
-<a href="ziyaretci-kayit.html"><span class="muted">Önceki</span><span class="pager-name">Ziyaretçi Kayıt</span></a>
-<a href="sentinel.html"><span class="muted">Sonraki</span><span class="pager-name">Sentinel</span></a>
-</div></nav>
-</main>
-
-<footer class="kapanis" id="iletisim">
-<div class="sabit">
-<div class="wrap son">
-<div class="etiket yaz">
-<h2>Bir şey kurmak istiyorsan yaz.</h2>
-<p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
-<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
-<ul class="hesaplar">
-<li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
-<li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
-<li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+<section class="bolum alan-gri" aria-labelledby="benzer-baslik">
+<div class="wrap iki">
+<h2 id="benzer-baslik">Satış ve para: diğer programlar</h2>
+<ul class="kisa-liste">
+<li><a href="zam-nobetcisi.html"><b>Zam Nöbetçisi</b><span>Tedarikçi faturasını okur, hangi ürününün maliyetinin ne kadar arttığını söyler.</span></a></li>
+<li><a href="teklif-pesinde.html"><b>Teklif Peşinde</b><span>Verdiğin teklifleri izler, dönüş yapmayan müşteriyi hatırlatır, mesajını hazırlar.</span></a></li>
+<li><a href="patron-ozeti.html"><b>Patron Özeti</b><span>Kasayı, çekleri, ödemeleri ve alacakları tek ekranda toplar, önündeki 30 günü gösterir.</span></a></li>
 </ul>
 </div>
+</section>
+</main>
+
+<footer class="alan-bordo iletisim" id="iletisim">
+<div class="wrap iletisim-ic">
+<h2>Bir şey kurmak istiyorsan yaz.</h2>
+<div>
+<p>Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
 </div>
-<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
+</div>
+<div class="wrap dip">
+<p>© 2026 Kemal Talha Ekici</p>
+<ul data-hareket>
+<li><a href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
+<li><a href="https://github.com/kemalta" rel="me">GitHub</a></li>
+<li><a href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+</ul>
 </div>
 </footer>
 <p class="sr-only" role="status" data-status></p>

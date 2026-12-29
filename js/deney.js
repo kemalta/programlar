@@ -44,11 +44,13 @@
       const { asked, best } = search(input.value);
       found = best;
       let text = first;
-      if (best?.yer.startsWith('#kat-')) text = `Bunu ben kurarım: ${best.ad}. Bul’a bas, katına çık.`;
+      if (best?.yer.startsWith('#hizmet-')) text = `Bunu ben kurarım: ${best.ad}. Bul’a bas, ayrıntısına in.`;
+      else if (best?.yer.startsWith('#kat-')) text = `Bunu ben kurarım: ${best.ad}. Bul’a bas, katına çık.`;
       else if (best) text = best.yer.startsWith('#') ? `Buna en yakın: ${best.ad}. Bul’a bas, indirmeye geç.` : `Buna en yakın: ${best.ad}. Bul’a bas, sayfasını aç.`;
       else if (asked.join('').length > 4) text = 'Buna uyan bir programım yok. Bul’a bas, bana yaz.';
       if (text !== shown) { shown = text; lead.textContent = text; }
       lead.classList.toggle('replied', text !== first);
+      form.dispatchEvent(new CustomEvent('bulundu', { detail: best }));
       window.pasaj?.light(best?.yer.startsWith('#') ? best.yer.slice(1) : null); // uyan dükkânın tabelası yanar
     };
     let timer;

@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bölge Reklam: Konuma göre reklam gösteren tablet kiosk</title>
-<meta name="description" content="Tablet hangi bölgedeyse o bölgenin reklamı ekrana gelir.">
-<meta name="theme-color" content="#0b2a33">
+<meta name="description" content="Tabletin bulunduğu bölgeye göre ekrandaki reklamı değiştirir.">
+<meta name="theme-color" content="#74112f">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Bölge Reklam: Konuma göre reklam gösteren tablet kiosk">
-<meta property="og:description" content="Tablet hangi bölgedeyse o bölgenin reklamı ekrana gelir.">
+<meta property="og:description" content="Tabletin bulunduğu bölgeye göre ekrandaki reklamı değiştirir.">
 <link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Onest:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="../css/tokens.css?s=5e2b3912">
-<link rel="stylesheet" href="../css/site.css?s=673d8d57">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../css/kurumsal.css?s=204a61c0">
+<link rel="stylesheet" href="../css/sema.css?s=effa5513">
 <script src="../js/hazir.js?s=4c1c442d"></script>
-<script src="../js/site.js?s=03e719a7" defer></script>
+<script src="../js/site.js?s=ea3dcc72" defer></script>
+<script src="../js/kurumsal.js?s=41c24c04" defer></script>
 </head>
 <body>
 <!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
@@ -31,9 +32,9 @@
 </svg>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
-<header class="top">
-<div class="wrap nav">
-<a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
+<header class="cubuk">
+<div class="wrap cubuk-ic">
+<a class="marka" href="../index.html">Kemal Talha Ekici</a>
 <nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
 <li><a href="../index.html#projeler">Programlar</a></li>
 <li><a href="../index.html#hizmetler">Hizmetler</a></li>
@@ -41,48 +42,73 @@
 <li><a href="../index.html#hakkinda">Hakkında</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul></nav>
+<details class="tema"><summary>Tema<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><ul aria-label="Site teması">
+<li><a href="../index.html" aria-current=true>Kurumsal</a></li>
+<li><a href="../han/index.html">İş hanı</a></li>
+<li><a href="../kod/index.html">Kod</a></li>
+</ul></details>
 </div>
 </header>
 
 <main id="icerik" tabindex="-1">
-<section class="cephe r0" aria-labelledby="baslik">
+<section class="alan-bordo program-ust masali" aria-labelledby="baslik">
 <div class="wrap">
-<div class="dukkan-tabela"><h1 id="baslik">Bölge Reklam</h1></div>
-<div class="kapi-onu">
-<p class="hero-lead">Tablet hangi bölgedeyse o bölgenin reklamı ekrana gelir.</p>
-<div class="hero-actions">
+<p class="yer"><a href="../index.html#diger">Programlar</a></p>
+<h1 id="baslik">Bölge Reklam</h1>
+<div class="program-ust-ic">
+<p class="giris-metni">Tablet hangi bölgedeyse o bölgenin reklamı ekrana gelir.</p>
+<div class="dugmeler">
 <a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=B%C3%B6lge%20Reklam%3A%20kaynak%20kodu%20eri%C5%9Fimi"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Kaynak kodunu iste</a>
-<a class="text-link" href="#kurulum">Kurulum adımları</a>
+<a class="btn" href="#kurulum">Kurulumu oku</a>
 </div>
 </div>
-<figure><div class="cerceve">
+</div>
+</section>
+<div class="wrap ilk-goruntu"><figure class="goruntu">
 <img src="../img/bolge-reklam.webp" width="1280" height="580" fetchpriority="high" alt="Bölge Reklam yönetim paneli: İstanbul haritasında üç bölge dairesi ve iki tablet işareti.">
-</div>
-<figcaption>Yönetim paneli, örnek bölge ve cihazlarla. Harita: OpenStreetMap.</figcaption></figure>
+<figcaption>Yönetim paneli, örnek bölge ve cihazlarla. Harita: OpenStreetMap.</figcaption>
+</figure></div>
+
+<section class="bolum">
+<div class="wrap amac">
+<div><h2>Hangi sorunu çözer?</h2><p>Aynı reklamın her semtte dönmesi, reklamı verenin de izleyenin de işine yaramaz. Bölge Reklam’da haritaya bir daire çizer, reklamı ona bağlarsın; tablet o bölgeye girince ekran değişir. Prototip aşamasındadır.</p></div>
+<div><h2>Kime uygun?</h2><p>Araçlarda ya da farklı noktalarda ekran işleten reklam girişimleri.</p></div>
 </div>
 </section>
 
-<section class="section sheet" aria-labelledby="ozellikler">
-<div class="wrap install">
+<section class="bolum alan-gri" aria-labelledby="adimlar-baslik">
+<div class="wrap iki">
+<h2 id="adimlar-baslik">Nasıl kullanılır?</h2>
+<ol class="adimlar">
+<li><p>Haritada merkez ve yarıçapla bölge çiz.</p></li>
+<li><p>Bölgeye reklam alanını bağla.</p></li>
+<li><p>Tabletleri canlı haritadan izle, ayarlarını uzaktan değiştir.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="bolum" aria-labelledby="ozellikler">
+<div class="wrap">
 <h2 id="ozellikler">Haritada bir daire çiz, reklamı ona bağla.</h2>
-<div class="features">
+<div class="ozellikler">
 <div><h3>Bölgeler</h3><p>Merkez ve yarıçapla bölge tanımlarsın. Bölgeler çakışırsa en dar olan geçerli olur.</p></div>
 <div><h3>Canlı harita</h3><p>Tabletler konumlarını düzenli bildirir, yönetim panelindeki haritada görünür.</p></div>
 <div><h3>Uzaktan ayar</h3><p>Reklam alanını, yenileme ve konum bildirme aralığını panelden değiştirirsin.</p></div>
 </div>
 </div>
 </section>
-<section class="section" id="kurulum" aria-labelledby="kurulum-baslik">
-<div class="wrap install">
+
+<section class="bolum" id="kurulum" aria-labelledby="kurulum-baslik">
+<div class="wrap iki">
 <div>
 <h2 id="kurulum-baslik">Kurulum</h2>
-<dl class="facts">
+<dl class="kunye">
 <div><dt>Durum</dt><dd>Prototip</dd></div>
 <div><dt>Çalıştığı yer</dt><dd>Windows, macOS, Linux</dd></div>
 <div><dt>Teknoloji</dt><dd>Node.js, Express, JavaScript</dd></div>
 </dl>
 </div>
-<div class="install-body">
+<div class="kurulum">
 <p>Kaynak kodu kapalı bir depoda. Erişim aldıktan sonra Baslat.bat dosyasına çift tıkla. Yönetici jetonu ve tablet adresi pencerede yazar.</p>
 <div class="code">
 <pre tabindex="0" role="region" aria-label="Bölge Reklam kurulum komutları"><code>node scripts/baslat.mjs</code></pre>
@@ -99,27 +125,33 @@
 </div>
 </section>
 
-<nav class="komsular" aria-label="Diğer programlar"><div class="wrap pager">
-<a href="lazer-randevu.html"><span class="muted">Önceki</span><span class="pager-name">Lazer Randevu</span></a>
-<a href="kolayik-qr.html"><span class="muted">Sonraki</span><span class="pager-name">Kolayik QR</span></a>
-</div></nav>
-</main>
-
-<footer class="kapanis" id="iletisim">
-<div class="sabit">
-<div class="wrap son">
-<div class="etiket yaz">
-<h2>Bir şey kurmak istiyorsan yaz.</h2>
-<p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
-<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
-<ul class="hesaplar">
-<li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
-<li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
-<li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+<section class="bolum alan-gri" aria-labelledby="benzer-baslik">
+<div class="wrap iki">
+<h2 id="benzer-baslik">Özel çalışmalar: diğer programlar</h2>
+<ul class="kisa-liste">
+<li><a href="studymate.html"><b>StudyMate</b><span>Yüklediğin belgeyi özetler, soru hazırlar ve belgeye dayanarak yanıt verir.</span></a></li>
+<li><a href="kolayik-qr.html"><b>Kolayik QR</b><span>Duvardaki tableti, mesai takibindeki QR sayfasını hep açık tutan bir ekrana çevirir.</span></a></li>
+<li><a href="filament-studio.html"><b>Filament Studio</b><span>Sayfayı kaydırdıkça iplikten kumaşa dönüşen üç boyutlu tanıtım sitesi.</span></a></li>
 </ul>
 </div>
+</section>
+</main>
+
+<footer class="alan-bordo iletisim" id="iletisim">
+<div class="wrap iletisim-ic">
+<h2>Bir şey kurmak istiyorsan yaz.</h2>
+<div>
+<p>Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
 </div>
-<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
+</div>
+<div class="wrap dip">
+<p>© 2026 Kemal Talha Ekici</p>
+<ul data-hareket>
+<li><a href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
+<li><a href="https://github.com/kemalta" rel="me">GitHub</a></li>
+<li><a href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+</ul>
 </div>
 </footer>
 <p class="sr-only" role="status" data-status></p>

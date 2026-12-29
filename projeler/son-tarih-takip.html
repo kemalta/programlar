@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Son Tarih Takip: Muayene, sigorta ve sözleşme hatırlatıcısı</title>
-<meta name="description" content="Süresi dolan her şeyi tek yerde tut, günü gelmeden haberin olsun.">
-<meta name="theme-color" content="#0b2a33">
+<meta name="description" content="Sigorta, muayene, garanti ve sözleşme tarihlerini tutar, günü gelmeden Windows bildirimi gösterir.">
+<meta name="theme-color" content="#74112f">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Son Tarih Takip: Muayene, sigorta ve sözleşme hatırlatıcısı">
-<meta property="og:description" content="Süresi dolan her şeyi tek yerde tut, günü gelmeden haberin olsun.">
+<meta property="og:description" content="Sigorta, muayene, garanti ve sözleşme tarihlerini tutar, günü gelmeden Windows bildirimi gösterir.">
 <link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Onest:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="../css/tokens.css?s=5e2b3912">
-<link rel="stylesheet" href="../css/site.css?s=673d8d57">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../css/kurumsal.css?s=204a61c0">
+<link rel="stylesheet" href="../css/sema.css?s=effa5513">
 <script src="../js/hazir.js?s=4c1c442d"></script>
-<script src="../js/site.js?s=03e719a7" defer></script>
+<script src="../js/site.js?s=ea3dcc72" defer></script>
+<script src="../js/kurumsal.js?s=41c24c04" defer></script>
+<script src="../js/deney.js?s=4769d887" defer></script>
 </head>
 <body>
 <!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
@@ -31,9 +33,9 @@
 </svg>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
-<header class="top">
-<div class="wrap nav">
-<a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
+<header class="cubuk">
+<div class="wrap cubuk-ic">
+<a class="marka" href="../index.html">Kemal Talha Ekici</a>
 <nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
 <li><a href="../index.html#projeler">Programlar</a></li>
 <li><a href="../index.html#hizmetler">Hizmetler</a></li>
@@ -41,55 +43,99 @@
 <li><a href="../index.html#hakkinda">Hakkında</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul></nav>
+<details class="tema"><summary>Tema<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><ul aria-label="Site teması">
+<li><a href="../index.html" aria-current=true>Kurumsal</a></li>
+<li><a href="../han/index.html">İş hanı</a></li>
+<li><a href="../kod/index.html">Kod</a></li>
+</ul></details>
 </div>
 </header>
 
 <main id="icerik" tabindex="-1">
-<section class="cephe r1" aria-labelledby="baslik">
+<section class="alan-bordo program-ust masali" aria-labelledby="baslik">
 <div class="wrap">
-<div class="dukkan-tabela"><h1 id="baslik">Son Tarih Takip</h1></div>
-<div class="kapi-onu">
-<p class="hero-lead">Süresi dolan her şeyi tek yerde tut, günü gelmeden haberin olsun.</p>
-<div class="hero-actions">
+<p class="yer"><a href="../index.html#projeler">Programlar</a></p>
+<h1 id="baslik">Son Tarih Takip</h1>
+<div class="program-ust-ic">
+<p class="giris-metni">Süresi dolan her şeyi tek yerde tut, günü gelmeden haberin olsun.</p>
+<div class="dugmeler">
 <a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=Son%20Tarih%20Takip%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Son-Tarih-Takip-Kur.exe.kilit" data-dosya="Son-Tarih-Takip-Kur.exe" data-ad="Son Tarih Takip" aria-label="Son Tarih Takip: indir (13 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir (13 MB)</a>
-<a class="text-link" href="#kurulum">Kurulum adımları</a>
+<a class="btn" href="#kurulum">Kurulumu oku</a>
 </div>
 </div>
-<figure><div class="cerceve">
+</div>
+</section>
+<div class="wrap ilk-goruntu"><figure class="goruntu">
 <img src="../img/son-tarih-takip.webp" width="1280" height="800" fetchpriority="high" alt="Son Tarih Takip listesi: süresi geçen araç muayenesi üstte, yaklaşan sigorta, yangın tüpü ve kira kayıtları altta.">
-</div>
-<figcaption>Kayıtlar aciliyetine göre gruplanır. Örnek verilerle.</figcaption></figure>
+<figcaption>Kayıtlar aciliyetine göre gruplanır. Örnek verilerle.</figcaption>
+</figure></div>
+
+<section class="bolum">
+<div class="wrap amac">
+<div><h2>Hangi sorunu çözer?</h2><p>Son tarihler ajandada, telefonda ve birinin aklında dağınık durur; unutulan bir poliçe ya da muayene ceza olarak döner. Burada hepsi tek listededir ve kaç gün kala haber verileceğini her kayıt için ayrı seçersin. Program kapalıyken de hatırlatır.</p></div>
+<div><h2>Kime uygun?</h2><p>Aracı, poliçesi, kirası ya da bakım sözleşmesi olan işletmeler ve bunları tek başına takip eden kişiler.</p></div>
 </div>
 </section>
 
-<section class="section sheet" aria-labelledby="ozellikler">
-<div class="wrap install">
+<section class="bolum alan-gri" aria-labelledby="adimlar-baslik">
+<div class="wrap iki">
+<h2 id="adimlar-baslik">Nasıl kullanılır?</h2>
+<ol class="adimlar">
+<li><p>Adını ve son tarihini yazarak kaydı aç, belgesini içine ekle.</p></li>
+<li><p>Kaç gün kala haber istediğini seç.</p></li>
+<li><p>Bildirim gelince işi hallet, “Yenilendi” de. Sonraki tarih kendiliğinden hazırlanır.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="bolum" aria-labelledby="ozellikler">
+<div class="wrap">
 <h2 id="ozellikler">Tarihi yaz, gerisini program hatırlasın.</h2>
-<div class="features">
+<div class="ozellikler">
 <div><h3>Kapalıyken de hatırlatır</h3><p>Hatırlatmayı açarsan her gün seçtiğin saatte denetler ve Windows bildirimi gösterir. Kaç gün kala haber vereceğini her kayıt için sen seçersin.</p></div>
 <div><h3>Yenilenince sıradakine geçer</h3><p>“Yenilendi” dediğinde sonraki tarih hazır gelir. Önceki dönemler kayıtta kalır.</p></div>
 <div><h3>Belgesi yanında</h3><p>Poliçeyi, faturayı ya da sözleşmeyi kaydın içine eklersin.</p></div>
 <div><h3>Excel ile alıp verir</h3><p>Hazır listeni toplu eklersin, istediğinde Excel dosyası olarak alırsın.</p></div>
 </div>
-</div>
-</section>
-<div class="section ek-goruntu">
-<figure class="wrap second-shot">
+<div class="goruntuler">
+<figure class="goruntu">
 <img src="../img/son-tarih-takvim.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Aylık takvim: Aralık 2026’da üç kaydın bitiş günü renkli olarak işaretli.">
 <figcaption>Aynı kayıtlar takvimde.</figcaption>
 </figure>
 </div>
-<section class="section" id="kurulum" aria-labelledby="kurulum-baslik">
-<div class="wrap install">
+</div>
+</section>
+
+<section class="bolum alan-gri" aria-label="Nasıl çalışır">
+<div class="wrap">
+<div class="nasil">
+<div class="figure sema sema-tarih"><svg viewBox="0 0 360 220" aria-hidden="true" focusable="false"><text x="30" y="190" class="bas" text-anchor="start">Bugün</text><text x="330" y="190" class="bas" text-anchor="end">Son gün</text>
+<line x1="30" x2="330" y1="148" y2="148" class="iz"/><line x1="30" x2="30" y1="134" y2="156" class="iz"/><line x1="60" x2="60" y1="140" y2="156" class="iz"/><line x1="90" x2="90" y1="140" y2="156" class="iz"/><line x1="120" x2="120" y1="140" y2="156" class="iz"/><line x1="150" x2="150" y1="140" y2="156" class="iz"/><line x1="180" x2="180" y1="140" y2="156" class="iz"/><line x1="210" x2="210" y1="140" y2="156" class="iz"/><line x1="240" x2="240" y1="134" y2="156" class="iz"/><line x1="270" x2="270" y1="140" y2="156" class="iz"/><line x1="300" x2="300" y1="140" y2="156" class="iz"/><line x1="330" x2="330" y1="140" y2="156" class="iz"/>
+<circle cx="330" cy="148" r="8" class="altin"/>
+<g class="gun"><circle cx="30" cy="148" r="7" class="bas"/></g>
+<g class="kapali"><rect x="30" y="26" width="118" height="74" rx="4" class="kesik"/><text x="89" y="68" class="soluk kucuk" text-anchor="middle">Program kapalı</text></g>
+<g class="bildirim"><rect x="176" y="26" width="158" height="74" rx="6" class="kagit"/><rect x="176" y="26" width="6" height="74" class="altin"/>
+<text x="194" y="55" class="koyu" text-anchor="start">Kasko poliçesi</text><text x="194" y="80" class="koyu kalan-gun" text-anchor="start">7 gün kaldı</text></g></svg></div>
+<div class="nasil-metin">
+<h3>Kapalı program nasıl hatırlatır?</h3>
+<p>Hatırlatmayı açtığında program, Windows’un Görev Zamanlayıcı’sına günde bir kez çalışacak küçük bir iş bırakır. İş, seçtiğin saatte listeni okur, zamanı gelen kayıt varsa bildirimi gösterir ve kapanır. Bilgisayar o saatte kapalıysa açıldığında denetler. Arka planda sürekli çalışan bir şey olmaz.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="bolum" id="kurulum" aria-labelledby="kurulum-baslik">
+<div class="wrap iki">
 <div>
 <h2 id="kurulum-baslik">Kurulum</h2>
-<dl class="facts">
+<dl class="kunye">
 <div><dt>Durum</dt><dd>Sürüm 1.1</dd></div>
 <div><dt>Çalıştığı yer</dt><dd>Windows</dd></div>
+<div><dt>Dosya boyutu</dt><dd>13 MB</dd></div>
 <div><dt>Teknoloji</dt><dd>Python, SQLite, WebView2</dd></div>
 </dl>
 </div>
-<div class="install-body">
+<div class="kurulum">
 <p>İndirdiğin dosyaya çift tıkla. Yönetici izni istemeden kurulur, masaüstüne kısayol koyar ve açılır. Önceki sürümü kullandıysan kayıtların olduğu gibi gelir.</p>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
@@ -103,27 +149,34 @@
 </div>
 </section>
 
-<nav class="komsular" aria-label="Diğer programlar"><div class="wrap pager">
-<a href="pdf-ve-fotograf-araclari.html"><span class="muted">Önceki</span><span class="pager-name">PDF ve Fotoğraf Araçları</span></a>
-<a href="zimmet-takip.html"><span class="muted">Sonraki</span><span class="pager-name">Zimmet Takip</span></a>
-</div></nav>
-</main>
-
-<footer class="kapanis" id="iletisim">
-<div class="sabit">
-<div class="wrap son">
-<div class="etiket yaz">
-<h2>Bir şey kurmak istiyorsan yaz.</h2>
-<p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
-<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
-<ul class="hesaplar">
-<li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
-<li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
-<li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+<section class="bolum alan-gri" aria-labelledby="benzer-baslik">
+<div class="wrap iki">
+<h2 id="benzer-baslik">Kayıt ve takip: diğer programlar</h2>
+<ul class="kisa-liste">
+<li><a href="zimmet-takip.html"><b>Zimmet Takip</b><span>Hangi eşyanın kimde olduğunu tutar, teslim ve iade tutanağını hazırlar.</span></a></li>
+<li><a href="disk-takip.html"><b>Disk Takip</b><span>Hangi diskin kime, ne zaman verildiğini ve içinde ne olduğunu kaydeder.</span></a></li>
+<li><a href="ik-takip.html"><b>İK Takip</b><span>Çalışan kartlarını, puantajı, izinleri ve belgeleri tek programda tutar.</span></a></li>
+<li><a href="ziyaretci-kayit.html"><b>Ziyaretçi Kayıt</b><span>Kapıdan giren ziyaretçiyi ve aracı kaydeder, o an içeride kimin olduğunu gösterir.</span></a></li>
 </ul>
 </div>
+</section>
+</main>
+
+<footer class="alan-bordo iletisim" id="iletisim">
+<div class="wrap iletisim-ic">
+<h2>Bir şey kurmak istiyorsan yaz.</h2>
+<div>
+<p>Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
 </div>
-<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
+</div>
+<div class="wrap dip">
+<p>© 2026 Kemal Talha Ekici</p>
+<ul data-hareket>
+<li><a href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
+<li><a href="https://github.com/kemalta" rel="me">GitHub</a></li>
+<li><a href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+</ul>
 </div>
 </footer>
 <p class="sr-only" role="status" data-status></p>

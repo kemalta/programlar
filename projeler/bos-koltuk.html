@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boş Koltuk: Randevu hatırlatır, iptal olan saati doldurur</title>
-<meta name="description" content="Randevuyu hatırlatır, gelemeyeni erkenden öğrenir, boşalan saati sıradakine sorar.">
-<meta name="theme-color" content="#0b2a33">
+<meta name="description" content="Randevuyu hatırlatır, iptal olan saati bekleme listesindeki kişiye teklif eder.">
+<meta name="theme-color" content="#74112f">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Boş Koltuk: Randevu hatırlatır, iptal olan saati doldurur">
-<meta property="og:description" content="Randevuyu hatırlatır, gelemeyeni erkenden öğrenir, boşalan saati sıradakine sorar.">
+<meta property="og:description" content="Randevuyu hatırlatır, iptal olan saati bekleme listesindeki kişiye teklif eder.">
 <link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Onest:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="../css/tokens.css?s=5e2b3912">
-<link rel="stylesheet" href="../css/site.css?s=673d8d57">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../css/kurumsal.css?s=204a61c0">
+<link rel="stylesheet" href="../css/sema.css?s=effa5513">
 <script src="../js/hazir.js?s=4c1c442d"></script>
-<script src="../js/site.js?s=03e719a7" defer></script>
+<script src="../js/site.js?s=ea3dcc72" defer></script>
+<script src="../js/kurumsal.js?s=41c24c04" defer></script>
 </head>
 <body>
 <!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
@@ -31,9 +32,9 @@
 </svg>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
-<header class="top">
-<div class="wrap nav">
-<a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
+<header class="cubuk">
+<div class="wrap cubuk-ic">
+<a class="marka" href="../index.html">Kemal Talha Ekici</a>
 <nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
 <li><a href="../index.html#projeler">Programlar</a></li>
 <li><a href="../index.html#hizmetler">Hizmetler</a></li>
@@ -41,55 +42,82 @@
 <li><a href="../index.html#hakkinda">Hakkında</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul></nav>
+<details class="tema"><summary>Tema<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><ul aria-label="Site teması">
+<li><a href="../index.html" aria-current=true>Kurumsal</a></li>
+<li><a href="../han/index.html">İş hanı</a></li>
+<li><a href="../kod/index.html">Kod</a></li>
+</ul></details>
 </div>
 </header>
 
 <main id="icerik" tabindex="-1">
-<section class="cephe r3" aria-labelledby="baslik">
+<section class="alan-bordo program-ust masali" aria-labelledby="baslik">
 <div class="wrap">
-<div class="dukkan-tabela"><h1 id="baslik">Boş Koltuk</h1></div>
-<div class="kapi-onu">
-<p class="hero-lead">Randevuyu hatırlatır, gelemeyeni erkenden öğrenir, boşalan saati sıradakine sorar.</p>
-<div class="hero-actions">
+<p class="yer"><a href="../index.html#projeler">Programlar</a></p>
+<h1 id="baslik">Boş Koltuk</h1>
+<div class="program-ust-ic">
+<p class="giris-metni">Randevuyu hatırlatır, gelemeyeni erkenden öğrenir, boşalan saati sıradakine sorar.</p>
+<div class="dugmeler">
 <a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=Bo%C5%9F%20Koltuk%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Bos-Koltuk-Kur.exe.kilit" data-dosya="Bos-Koltuk-Kur.exe" data-ad="Boş Koltuk" aria-label="Boş Koltuk: indir (14 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir (14 MB)</a>
-<a class="text-link" href="#kurulum">Kurulum adımları</a>
+<a class="btn" href="#kurulum">Kurulumu oku</a>
 </div>
 </div>
-<figure><div class="cerceve">
+</div>
+</section>
+<div class="wrap ilk-goruntu"><figure class="goruntu">
 <img src="../img/bos-koltuk.webp" width="1280" height="846" fetchpriority="high" alt="Günlük takvim: üç çalışanın randevuları saat saat yan yana; onaylı olanlar dolu, onay bekleyenler kesik çizgili.">
-</div>
-<figcaption>Çalışan çalışan günlük takvim. Örnek verilerle.</figcaption></figure>
+<figcaption>Çalışan çalışan günlük takvim. Örnek verilerle.</figcaption>
+</figure></div>
+
+<section class="bolum">
+<div class="wrap amac">
+<div><h2>Hangi sorunu çözer?</h2><p>Gelmeyen müşteri, dolu görünen takvimde boş bir saat bırakır ve bunu ancak o saat gelince öğrenirsin. Boş Koltuk randevudan önce iki kez sorar. İptal erken gelir, boşalan saat sıradaki uygun kişiye teklif edilir.</p></div>
+<div><h2>Kime uygun?</h2><p>Berber, kuaför, güzellik salonu, klinik ve danışmanlık gibi randevuyla çalışan yerler.</p></div>
 </div>
 </section>
 
-<section class="section sheet" aria-labelledby="ozellikler">
-<div class="wrap install">
+<section class="bolum alan-gri" aria-labelledby="adimlar-baslik">
+<div class="wrap iki">
+<h2 id="adimlar-baslik">Nasıl kullanılır?</h2>
+<ol class="adimlar">
+<li><p>Hizmetlerini, çalışanlarını ve çalışma saatlerini yaz.</p></li>
+<li><p>Randevuları takvime gir ya da WhatsApp botuna bırak.</p></li>
+<li><p>Kimin onayladığını takvimde izle.</p></li>
+<li><p>İptal gelince bekleme listesi devreye girer.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="bolum" aria-labelledby="ozellikler">
+<div class="wrap">
 <h2 id="ozellikler">İptal olan saat boş kalmasın.</h2>
-<div class="features">
+<div class="ozellikler">
 <div><h3>İki kez hatırlatır</h3><p>Randevudan bir gün ve iki saat önce “Geliyor musun?” diye sorar. Onaylayan ve onaylamayan takvimde ayrı görünür.</p></div>
 <div><h3>Boşalan saati teklif eder</h3><p>İptal gelince bekleme listesindeki ilk uygun kişiye yazar. Süresinde yanıt gelmezse sıradakine geçer.</p></div>
 <div><h3>WhatsApp’tan randevu alır</h3><p>Müşteri hizmeti, günü ve saati seçer; randevu takvime düşer. Botu kurmadan önce programın içinde deneyebilirsin.</p></div>
 <div><h3>Hesap bağlamadan da çalışır</h3><p>WhatsApp Business bağlı değilse mesajları hazırlar, sen tek tıkla açıp gönderirsin.</p></div>
 </div>
-</div>
-</section>
-<div class="section ek-goruntu">
-<figure class="wrap second-shot">
+<div class="goruntuler">
+<figure class="goruntu">
 <img src="../img/bos-koltuk-sohbet.webp" width="1280" height="846" loading="lazy" decoding="async" alt="Deneme sohbeti: müşteri günü seçiyor, program boş saatleri düğme olarak sunuyor.">
 <figcaption>Müşterinin göreceği sohbet, programın içinde denenebilir.</figcaption>
 </figure>
 </div>
-<section class="section" id="kurulum" aria-labelledby="kurulum-baslik">
-<div class="wrap install">
+</div>
+</section>
+
+<section class="bolum" id="kurulum" aria-labelledby="kurulum-baslik">
+<div class="wrap iki">
 <div>
 <h2 id="kurulum-baslik">Kurulum</h2>
-<dl class="facts">
+<dl class="kunye">
 <div><dt>Durum</dt><dd>Sürüm 1.0</dd></div>
 <div><dt>Çalıştığı yer</dt><dd>Windows</dd></div>
+<div><dt>Dosya boyutu</dt><dd>14 MB</dd></div>
 <div><dt>Teknoloji</dt><dd>Python, SQLite, WebView2, WhatsApp Cloud API</dd></div>
 </dl>
 </div>
-<div class="install-body">
+<div class="kurulum">
 <p>İndirdiğin dosyaya çift tıkla. Yönetici izni istemeden kurulur, masaüstüne kısayol koyar ve açılır. Hizmetlerini ve çalışma saatlerini yazınca takvim hazır olur.</p>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
@@ -105,27 +133,32 @@
 </div>
 </section>
 
-<nav class="komsular" aria-label="Diğer programlar"><div class="wrap pager">
-<a href="kargo-masasi.html"><span class="muted">Önceki</span><span class="pager-name">Kargo Masası</span></a>
-<a href="disk-takip.html"><span class="muted">Sonraki</span><span class="pager-name">Disk Takip</span></a>
-</div></nav>
-</main>
-
-<footer class="kapanis" id="iletisim">
-<div class="sabit">
-<div class="wrap son">
-<div class="etiket yaz">
-<h2>Bir şey kurmak istiyorsan yaz.</h2>
-<p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
-<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
-<ul class="hesaplar">
-<li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
-<li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
-<li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+<section class="bolum alan-gri" aria-labelledby="benzer-baslik">
+<div class="wrap iki">
+<h2 id="benzer-baslik">Sipariş, üretim ve randevu: diğer programlar</h2>
+<ul class="kisa-liste">
+<li><a href="tekstil-takip.html"><b>Tekstil Takip</b><span>Kumaş topundan pakete kadar partileri, fason atölyeleri ve hakedişi izler.</span></a></li>
+<li><a href="kargo-masasi.html"><b>Kargo Masası</b><span>Trendyol, Hepsiburada, web sitesi ve Instagram siparişlerini tek listede toplar.</span></a></li>
 </ul>
 </div>
+</section>
+</main>
+
+<footer class="alan-bordo iletisim" id="iletisim">
+<div class="wrap iletisim-ic">
+<h2>Bir şey kurmak istiyorsan yaz.</h2>
+<div>
+<p>Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
 </div>
-<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
+</div>
+<div class="wrap dip">
+<p>© 2026 Kemal Talha Ekici</p>
+<ul data-hareket>
+<li><a href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
+<li><a href="https://github.com/kemalta" rel="me">GitHub</a></li>
+<li><a href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+</ul>
 </div>
 </footer>
 <p class="sr-only" role="status" data-status></p>
