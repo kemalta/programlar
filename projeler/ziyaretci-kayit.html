@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ziyaretçi Kayıt: Kapıda ziyaretçi ve araç giriş çıkışı</title>
-<meta name="description" content="Kapıdan giren ziyaretçiyi ve aracı kaydeder, o an içeride kimin olduğunu gösterir.">
-<meta name="theme-color" content="#74112f">
+<meta name="description" content="Kim geldi, kime geldi, hangi araçla, kaçta çıktı? Güvenlik kapıda yazar, kayıt bilgisayarda kalır.">
+<meta name="theme-color" content="#0b2a33">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Ziyaretçi Kayıt: Kapıda ziyaretçi ve araç giriş çıkışı">
-<meta property="og:description" content="Kapıdan giren ziyaretçiyi ve aracı kaydeder, o an içeride kimin olduğunu gösterir.">
+<meta property="og:description" content="Kim geldi, kime geldi, hangi araçla, kaçta çıktı? Güvenlik kapıda yazar, kayıt bilgisayarda kalır.">
 <link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
-<link rel="stylesheet" href="../css/kurumsal.css?s=204a61c0">
-<link rel="stylesheet" href="../css/sema.css?s=effa5513">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Onest:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css?s=5e2b3912">
+<link rel="stylesheet" href="../css/site.css?s=673d8d57">
 <script src="../js/hazir.js?s=4c1c442d"></script>
-<script src="../js/site.js?s=ea3dcc72" defer></script>
-<script src="../js/kurumsal.js?s=41c24c04" defer></script>
+<script src="../js/site.js?s=03e719a7" defer></script>
 </head>
 <body>
 <!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
@@ -32,9 +31,9 @@
 </svg>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
-<header class="cubuk">
-<div class="wrap cubuk-ic">
-<a class="marka" href="../index.html">Kemal Talha Ekici</a>
+<header class="top">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
 <nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
 <li><a href="../index.html#projeler">Programlar</a></li>
 <li><a href="../index.html#hizmetler">Hizmetler</a></li>
@@ -42,87 +41,60 @@
 <li><a href="../index.html#hakkinda">Hakkında</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul></nav>
-<details class="tema"><summary>Tema<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><ul aria-label="Site teması">
-<li><a href="../index.html" aria-current=true>Kurumsal</a></li>
-<li><a href="../han/index.html">İş hanı</a></li>
-<li><a href="../kod/index.html">Kod</a></li>
-</ul></details>
 </div>
 </header>
 
 <main id="icerik" tabindex="-1">
-<section class="alan-bordo program-ust masali" aria-labelledby="baslik">
+<section class="cephe r0" aria-labelledby="baslik">
 <div class="wrap">
-<p class="yer"><a href="../index.html#projeler">Programlar</a></p>
-<h1 id="baslik">Ziyaretçi Kayıt</h1>
-<div class="program-ust-ic">
-<p class="giris-metni">Kim geldi, kime geldi, hangi araçla, kaçta çıktı? Güvenlik kapıda yazar, kayıt bilgisayarda kalır.</p>
-<div class="dugmeler">
+<div class="dukkan-tabela"><h1 id="baslik">Ziyaretçi Kayıt</h1></div>
+<div class="kapi-onu">
+<p class="hero-lead">Kim geldi, kime geldi, hangi araçla, kaçta çıktı? Güvenlik kapıda yazar, kayıt bilgisayarda kalır.</p>
+<div class="hero-actions">
 <a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=Ziyaret%C3%A7i%20Kay%C4%B1t%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Ziyaretci-Kayit-Kur.exe.kilit" data-dosya="Ziyaretci-Kayit-Kur.exe" data-ad="Ziyaretçi Kayıt" aria-label="Ziyaretçi Kayıt: indir (13 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir (13 MB)</a>
-<a class="btn" href="#kurulum">Kurulumu oku</a>
+<a class="text-link" href="#kurulum">Kurulum adımları</a>
 </div>
 </div>
-</div>
-</section>
-<div class="wrap ilk-goruntu"><figure class="goruntu">
+<figure><div class="cerceve">
 <img src="../img/ziyaretci-kayit.webp" width="1280" height="800" fetchpriority="high" alt="Ziyaretçi Kayıt kapı ekranı: solda yeni giriş formu, sağda içerideki ziyaretçiler, plakaları ve çıkış düğmeleri.">
-<figcaption>Kapı ekranı, örnek kişilerle.</figcaption>
-</figure></div>
-
-<section class="bolum">
-<div class="wrap amac">
-<div><h2>Hangi sorunu çözer?</h2><p>Kapıdaki defterde yazılar okunmaz, çıkış saati boş kalır, geçen ayki bir aracı bulmak sayfa çevirmekle olur. Ziyaretçi Kayıt girişi tek ekrandan alır ve daha önce geleni tanır. Tarihe, kişiye ya da plakaya göre ararsın.</p></div>
-<div><h2>Kime uygun?</h2><p>Güvenlik görevlisi ya da danışması olan fabrika, ofis, depo ve siteler.</p></div>
+</div>
+<figcaption>Kapı ekranı, örnek kişilerle.</figcaption></figure>
 </div>
 </section>
 
-<section class="bolum alan-gri" aria-labelledby="adimlar-baslik">
-<div class="wrap iki">
-<h2 id="adimlar-baslik">Nasıl kullanılır?</h2>
-<ol class="adimlar">
-<li><p>Ziyaretçinin adını ya da plakasını yazmaya başla. Daha önce geldiyse bilgileri önerilir.</p></li>
-<li><p>Kime geldiğini seç ve girişi yaz.</p></li>
-<li><p>Çıkarken tek düğmeye bas.</p></li>
-<li><p>Eski kaydı ara, listeyi yazdır ya da Excel’e aktar.</p></li>
-</ol>
-</div>
-</section>
-
-<section class="bolum" aria-labelledby="ozellikler">
-<div class="wrap">
+<section class="section sheet" aria-labelledby="ozellikler">
+<div class="wrap install">
 <h2 id="ozellikler">Kapıdaki defterin yerine.</h2>
-<div class="ozellikler">
+<div class="features">
 <div><h3>İçeride kim var, hep görünür</h3><p>Giriş formu ile içeridekiler aynı ekrandadır. Çıkışı tek düğmeyle yazarsın, yanlış bastıysan geri alırsın.</p></div>
 <div><h3>Daha önce geleni tanır</h3><p>Adın ya da plakanın başını yazınca eski bilgileri önerir. Firma, telefon ve aracı yeniden yazmazsın.</p></div>
 <div><h3>Kime geldiğini listeden seçersin</h3><p>Çalışanları bir kez ekle ya da Excel’den al. Seçince bölümü ve dahili numarası çıkar.</p></div>
 <div><h3>Aynı araç iki kez giremez</h3><p>İçeride görünen plaka ya da ziyaretçi kartı yeniden yazılırsa uyarır. Dünden kalan ziyaretçi, giriş tarihiyle işaretlenir.</p></div>
 <div><h3>Kaydı sonradan bulursun</h3><p>Tarihe, ada, firmaya ya da plakaya göre ararsın. Listeyi yazdırır, Excel’e aktarırsın.</p></div>
 </div>
-<div class="goruntuler">
-<figure class="goruntu">
+</div>
+</section>
+<div class="section ek-goruntu">
+<figure class="wrap second-shot">
 <img src="../img/ziyaretci-kayit-oneri.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Ad kutusuna üç harf yazılınca daha önce gelen ziyaretçi, plakası ve firmasıyla öneriliyor.">
 <figcaption>Üç harf yazınca eski ziyaretçi çıkar.</figcaption>
 </figure>
-<figure class="goruntu">
+<figure class="wrap second-shot">
 <img src="../img/ziyaretci-kayit-liste.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Kayıtlar ekranı: ziyaretçi, kime geldiği, araç, giriş ve çıkış saati, içeride kalış süresi.">
 <figcaption>Günün kayıtları, giriş ve çıkış saatleriyle.</figcaption>
 </figure>
 </div>
-</div>
-</section>
-
-<section class="bolum" id="kurulum" aria-labelledby="kurulum-baslik">
-<div class="wrap iki">
+<section class="section" id="kurulum" aria-labelledby="kurulum-baslik">
+<div class="wrap install">
 <div>
 <h2 id="kurulum-baslik">Kurulum</h2>
-<dl class="kunye">
+<dl class="facts">
 <div><dt>Durum</dt><dd>Sürüm 1.0</dd></div>
 <div><dt>Çalıştığı yer</dt><dd>Windows</dd></div>
-<div><dt>Dosya boyutu</dt><dd>13 MB</dd></div>
 <div><dt>Teknoloji</dt><dd>Python, SQLite, WebView2</dd></div>
 </dl>
 </div>
-<div class="kurulum">
+<div class="install-body">
 <p>İndirdiğin dosyaya çift tıkla. Yönetici izni istemeden kurulur, masaüstüne kısayol koyar ve açılır. Önce Çalışanlar bölümüne ziyaretçi gelen kişileri ekle, sonra kapıdaki görevlinin adını yaz.</p>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
@@ -139,34 +111,27 @@
 </div>
 </section>
 
-<section class="bolum alan-gri" aria-labelledby="benzer-baslik">
-<div class="wrap iki">
-<h2 id="benzer-baslik">Kayıt ve takip: diğer programlar</h2>
-<ul class="kisa-liste">
-<li><a href="son-tarih-takip.html"><b>Son Tarih Takip</b><span>Sigorta, muayene, garanti ve sözleşme tarihlerini tutar, günü gelmeden Windows bildirimi gösterir.</span></a></li>
-<li><a href="zimmet-takip.html"><b>Zimmet Takip</b><span>Hangi eşyanın kimde olduğunu tutar, teslim ve iade tutanağını hazırlar.</span></a></li>
-<li><a href="disk-takip.html"><b>Disk Takip</b><span>Hangi diskin kime, ne zaman verildiğini ve içinde ne olduğunu kaydeder.</span></a></li>
-<li><a href="ik-takip.html"><b>İK Takip</b><span>Çalışan kartlarını, puantajı, izinleri ve belgeleri tek programda tutar.</span></a></li>
-</ul>
-</div>
-</section>
+<nav class="komsular" aria-label="Diğer programlar"><div class="wrap pager">
+<a href="ik-takip.html"><span class="muted">Önceki</span><span class="pager-name">İK Takip</span></a>
+<a href="musteri-haritasi.html"><span class="muted">Sonraki</span><span class="pager-name">Müşteri Haritası</span></a>
+</div></nav>
 </main>
 
-<footer class="alan-bordo iletisim" id="iletisim">
-<div class="wrap iletisim-ic">
+<footer class="kapanis" id="iletisim">
+<div class="sabit">
+<div class="wrap son">
+<div class="etiket yaz">
 <h2>Bir şey kurmak istiyorsan yaz.</h2>
-<div>
-<p>Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
 <a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
-</div>
-</div>
-<div class="wrap dip">
-<p>© 2026 Kemal Talha Ekici</p>
-<ul data-hareket>
-<li><a href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
-<li><a href="https://github.com/kemalta" rel="me">GitHub</a></li>
-<li><a href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+<ul class="hesaplar">
+<li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
+<li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
+<li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
 </ul>
+</div>
+</div>
+<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
 </div>
 </footer>
 <p class="sr-only" role="status" data-status></p>

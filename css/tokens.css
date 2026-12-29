@@ -81,7 +81,7 @@
   --vurgu: var(--hardal);
   --hata: #ffb8a3;
 }
-.gece-yuzey, .hakkinda, .figure, .lock {
+.gece-yuzey, .hakkinda, .figure, .lock, .code {
   --zemin: var(--murekkep);
   --yazi: var(--beyaz);
   --soluk: #a9d0d3;
@@ -96,7 +96,7 @@
 .tezgah { color-scheme: light; --zemin: var(--hardal); --yazi: var(--murekkep); --soluk: #3d3a24; --cizgi: #b9830c; --denetim: #0b2a33; --yuzey: var(--beyaz); }
 .bayi { color-scheme: light; --zemin: var(--mercan); --yazi: var(--murekkep); --soluk: var(--murekkep); --cizgi: #a63d1e; --denetim: #0b2a33; --yuzey: var(--beyaz); }
 .dizin { color-scheme: light; --zemin: var(--camgobegi); --yazi: var(--murekkep); --soluk: #0b2a33; --cizgi: #14818d; --denetim: #0b2a33; --yuzey: var(--beyaz); }
-.etiket, .gazete {
+.sheet, .etiket, .yaprak, .gazete {
   color-scheme: light;
   --zemin: var(--beyaz);
   --yazi: var(--murekkep);

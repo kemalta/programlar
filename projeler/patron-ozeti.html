@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patron Özeti: Kasa, çek, senet ve nakit akışı</title>
-<meta name="description" content="Kasayı, çekleri, ödemeleri ve alacakları tek ekranda toplar, önündeki 30 günü gösterir.">
-<meta name="theme-color" content="#74112f">
+<meta name="description" content="Bugün ne ödenecek, kasada ne var, kim borçlu? Üçü tek ekranda.">
+<meta name="theme-color" content="#0b2a33">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Patron Özeti: Kasa, çek, senet ve nakit akışı">
-<meta property="og:description" content="Kasayı, çekleri, ödemeleri ve alacakları tek ekranda toplar, önündeki 30 günü gösterir.">
+<meta property="og:description" content="Bugün ne ödenecek, kasada ne var, kim borçlu? Üçü tek ekranda.">
 <link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
-<link rel="stylesheet" href="../css/kurumsal.css?s=204a61c0">
-<link rel="stylesheet" href="../css/sema.css?s=effa5513">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Onest:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css?s=5e2b3912">
+<link rel="stylesheet" href="../css/site.css?s=673d8d57">
 <script src="../js/hazir.js?s=4c1c442d"></script>
-<script src="../js/site.js?s=ea3dcc72" defer></script>
-<script src="../js/kurumsal.js?s=41c24c04" defer></script>
+<script src="../js/site.js?s=03e719a7" defer></script>
 </head>
 <body>
 <!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
@@ -32,9 +31,9 @@
 </svg>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
-<header class="cubuk">
-<div class="wrap cubuk-ic">
-<a class="marka" href="../index.html">Kemal Talha Ekici</a>
+<header class="top">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
 <nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
 <li><a href="../index.html#projeler">Programlar</a></li>
 <li><a href="../index.html#hizmetler">Hizmetler</a></li>
@@ -42,81 +41,55 @@
 <li><a href="../index.html#hakkinda">Hakkında</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul></nav>
-<details class="tema"><summary>Tema<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><ul aria-label="Site teması">
-<li><a href="../index.html" aria-current=true>Kurumsal</a></li>
-<li><a href="../han/index.html">İş hanı</a></li>
-<li><a href="../kod/index.html">Kod</a></li>
-</ul></details>
 </div>
 </header>
 
 <main id="icerik" tabindex="-1">
-<section class="alan-bordo program-ust masali" aria-labelledby="baslik">
+<section class="cephe r1" aria-labelledby="baslik">
 <div class="wrap">
-<p class="yer"><a href="../index.html#projeler">Programlar</a></p>
-<h1 id="baslik">Patron Özeti</h1>
-<div class="program-ust-ic">
-<p class="giris-metni">Bugün ne ödenecek, kasada ne var, kim borçlu? Üçü tek ekranda.</p>
-<div class="dugmeler">
+<div class="dukkan-tabela"><h1 id="baslik">Patron Özeti</h1></div>
+<div class="kapi-onu">
+<p class="hero-lead">Bugün ne ödenecek, kasada ne var, kim borçlu? Üçü tek ekranda.</p>
+<div class="hero-actions">
 <a class="btn btn-primary" href="mailto:kemaltalhaekici@gmail.com?subject=Patron%20%C3%96zeti%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Patron-Ozeti-Kur.exe.kilit" data-dosya="Patron-Ozeti-Kur.exe" data-ad="Patron Özeti" aria-label="Patron Özeti: indir (14 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir (14 MB)</a>
-<a class="btn" href="#kurulum">Kurulumu oku</a>
+<a class="text-link" href="#kurulum">Kurulum adımları</a>
 </div>
 </div>
-</div>
-</section>
-<div class="wrap ilk-goruntu"><figure class="goruntu">
+<figure><div class="cerceve">
 <img src="../img/patron-ozeti.webp" width="1280" height="846" fetchpriority="high" alt="Bugün ekranı: bugünkü 25.000 TL ödemeye karşı 18.000 TL olduğunu söyleyen uyarı, altında ödenecekler ve alacaklılar.">
-<figcaption>Güne başlarken görünen ekran. Örnek verilerle.</figcaption>
-</figure></div>
-
-<section class="bolum">
-<div class="wrap amac">
-<div><h2>Hangi sorunu çözer?</h2><p>Kasa bir defterde, çekler çekmecede, borçlular telefondadır; paranın yetmeyeceği gün geldiğinde fark edilir. Patron Özeti vadeleri yan yana koyar, açığın hangi gün çıkacağını önceden gösterir. Sabahları durumu tek cümleyle yazar.</p></div>
-<div><h2>Kime uygun?</h2><p>Nakit akışını kendi izleyen esnaf ve küçük işletme sahipleri.</p></div>
+</div>
+<figcaption>Güne başlarken görünen ekran. Örnek verilerle.</figcaption></figure>
 </div>
 </section>
 
-<section class="bolum alan-gri" aria-labelledby="adimlar-baslik">
-<div class="wrap iki">
-<h2 id="adimlar-baslik">Nasıl kullanılır?</h2>
-<ol class="adimlar">
-<li><p>Kasadaki parayı, çekleri ve faturaları gir ya da Excel’den al.</p></li>
-<li><p>Sabah özetine bak: bugün ne ödenecek, ne eksik.</p></li>
-<li><p>Önündeki 30 günde açık görünen günü önceden kapat.</p></li>
-</ol>
-</div>
-</section>
-
-<section class="bolum" aria-labelledby="ozellikler">
-<div class="wrap">
+<section class="section sheet" aria-labelledby="ozellikler">
+<div class="wrap install">
 <h2 id="ozellikler">Güne hesabı bilerek başla.</h2>
-<div class="ozellikler">
+<div class="features">
 <div><h3>Sabah tek cümle</h3><p>“Bugün 25.000 TL ödemen var, elinde 18.000 TL var, 7.000 TL eksik.” İstersen her sabah Windows bildirimi olarak gelir.</p></div>
 <div><h3>Önündeki 30 günü çizer</h3><p>Çek, senet ve faturaların vadesine bakar, paranın hangi gün yetmeyeceğini önceden gösterir.</p></div>
 <div><h3>Kimin borcu var, bilirsin</h3><p>Alacaklar kişi kişi toplanır, geciken en üstte durur. Kısmi ödemeyi de yazabilirsin.</p></div>
 <div><h3>Telefondan bakılır</h3><p>QR kodu okut, özet telefonunda açılsın. Oradan kayıt değiştirilemez.</p></div>
 </div>
-<div class="goruntuler">
-<figure class="goruntu">
+</div>
+</section>
+<div class="section ek-goruntu">
+<figure class="wrap second-shot">
 <img src="../img/patron-ozeti-30-gun.webp" width="1280" height="846" loading="lazy" decoding="async" alt="Önümüzdeki 30 günün para grafiği: sıfırın altına inen günler ve ilk eksik kalan gün.">
 <figcaption>Kayıtlı vadelere göre önündeki 30 gün.</figcaption>
 </figure>
 </div>
-</div>
-</section>
-
-<section class="bolum" id="kurulum" aria-labelledby="kurulum-baslik">
-<div class="wrap iki">
+<section class="section" id="kurulum" aria-labelledby="kurulum-baslik">
+<div class="wrap install">
 <div>
 <h2 id="kurulum-baslik">Kurulum</h2>
-<dl class="kunye">
+<dl class="facts">
 <div><dt>Durum</dt><dd>Sürüm 1.0</dd></div>
 <div><dt>Çalıştığı yer</dt><dd>Windows</dd></div>
-<div><dt>Dosya boyutu</dt><dd>14 MB</dd></div>
 <div><dt>Teknoloji</dt><dd>Python, SQLite, WebView2</dd></div>
 </dl>
 </div>
-<div class="kurulum">
+<div class="install-body">
 <p>İndirdiğin dosyaya çift tıkla. Yönetici izni istemeden kurulur, masaüstüne kısayol koyar ve açılır. Çek ve fatura listen Excel’deyse toplu alabilirsin.</p>
 <div><h3>Bilmen gerekenler</h3>
 <ul class="needs">
@@ -132,33 +105,27 @@
 </div>
 </section>
 
-<section class="bolum alan-gri" aria-labelledby="benzer-baslik">
-<div class="wrap iki">
-<h2 id="benzer-baslik">Satış ve para: diğer programlar</h2>
-<ul class="kisa-liste">
-<li><a href="zam-nobetcisi.html"><b>Zam Nöbetçisi</b><span>Tedarikçi faturasını okur, hangi ürününün maliyetinin ne kadar arttığını söyler.</span></a></li>
-<li><a href="teklif-pesinde.html"><b>Teklif Peşinde</b><span>Verdiğin teklifleri izler, dönüş yapmayan müşteriyi hatırlatır, mesajını hazırlar.</span></a></li>
-<li><a href="musteri-haritasi.html"><b>Müşteri Haritası</b><span>Seçtiğin bölgede hizmetine ihtiyacı olabilecek işletmeleri bulur ve puanlar.</span></a></li>
-</ul>
-</div>
-</section>
+<nav class="komsular" aria-label="Diğer programlar"><div class="wrap pager">
+<a href="teklif-pesinde.html"><span class="muted">Önceki</span><span class="pager-name">Teklif Peşinde</span></a>
+<a href="kargo-masasi.html"><span class="muted">Sonraki</span><span class="pager-name">Kargo Masası</span></a>
+</div></nav>
 </main>
 
-<footer class="alan-bordo iletisim" id="iletisim">
-<div class="wrap iletisim-ic">
+<footer class="kapanis" id="iletisim">
+<div class="sabit">
+<div class="wrap son">
+<div class="etiket yaz">
 <h2>Bir şey kurmak istiyorsan yaz.</h2>
-<div>
-<p>Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
+<p class="contact-text">Yenilenecek bir altyapı, elle yapılmaktan bıkılmış bir iş ya da programlardan birinin şifresi: ne istediğini, kapsamını ve zamanını yazman yeterli.</p>
 <a class="mail" href="mailto:kemaltalhaekici@gmail.com">kemaltalhaekici@gmail.com</a>
-</div>
-</div>
-<div class="wrap dip">
-<p>© 2026 Kemal Talha Ekici</p>
-<ul data-hareket>
-<li><a href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
-<li><a href="https://github.com/kemalta" rel="me">GitHub</a></li>
-<li><a href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
+<ul class="hesaplar">
+<li><a class="text-link" href="https://www.linkedin.com/in/kemal-talha-ekici-247712254/" rel="me">LinkedIn</a></li>
+<li><a class="text-link" href="https://github.com/kemalta" rel="me">GitHub</a></li>
+<li><a class="text-link" href="https://instagram.com/kemaltalhaekici" rel="me">Instagram</a></li>
 </ul>
+</div>
+</div>
+<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
 </div>
 </footer>
 <p class="sr-only" role="status" data-status></p>
