@@ -168,20 +168,55 @@
   const menu = document.getElementById('menu');
   menu?.addEventListener('click', (event) => { if (event.target.closest('a')) menu.hidePopover?.(); });
 
-  // Telefonda uzun teknoloji dizini kısa başlar
-  const tools = document.querySelector('.tools');
-  if (tools && tools.children.length > 8) {
-    tools.classList.add('short');
-    const more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'btn tools-more';
-    more.textContent = `${tools.children.length} teknolojinin tümünü göster`;
+  // Telefonda uzun bölümler kısa başlar
+  for (const [selector, limit, label] of [['.tools', 8, 'teknolojinin'], ['.hows', 3, 'açıklamanın']]) {
+    const long = document.querySelector(selector);
+    if (!long || long.children.length <= limit + 1) continue;
+    long.classList.add('short');
+    const more = Object.assign(document.createElement('button'), { type: 'button', className: 'btn tools-more', textContent: `${long.children.length} ${label} tümünü göster` });
     more.addEventListener('click', () => {
-      tools.classList.remove('short');
+      long.classList.remove('short');
       more.remove();
-      tools.children[8].querySelector('a')?.focus({ preventScroll: true });
+      long.children[limit].querySelector('a, input, button')?.focus({ preventScroll: true });
     });
-    tools.after(more);
+    long.after(more);
+  }
+
+  // Ekran görüntüsü dokununca tam ekranda açılır. Küçük ekranda yazılar okunacak boyda başlar, parmakla gezilir.
+  const shots = document.querySelectorAll('[data-buyut]');
+  if (shots.length) {
+    const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+    const box = document.createElement('dialog');
+    box.className = 'buyuk';
+    box.setAttribute('aria-label', 'Ekran görüntüsü');
+    box.innerHTML = `<div class="buyuk-ust"><p></p><div><button class="btn" type="button" data-boy></button><button class="btn" type="button" aria-label="Kapat">${icon('close')}</button></div></div><div class="buyuk-cam" tabindex="0" role="group" aria-label="Görüntü"></div>`;
+    document.body.append(box);
+    const [text, size, close, frame] = ['p', '[data-boy]', '[aria-label="Kapat"]', '.buyuk-cam'].map((q) => box.querySelector(q));
+    const photo = new Image();
+    frame.append(photo);
+    let full = false;
+    const fit = () => {
+      const room = Math.min((frame.clientWidth - 32) / photo.naturalWidth, (frame.clientHeight - 16) / photo.naturalHeight);
+      photo.style.width = `${Math.round(photo.naturalWidth * (full ? Math.max(1, room) : Math.min(1.5, room)))}px`;
+      size.textContent = full ? 'Ekrana sığdır' : 'Gerçek boy';
+      size.hidden = room >= 1;
+    };
+    for (const link of shots) {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+        event.preventDefault();
+        const small = link.querySelector('img');
+        text.textContent = link.closest('figure').querySelector('figcaption').textContent;
+        photo.alt = small.alt;
+        photo.onload = () => { full = innerWidth < 768; fit(); frame.scrollTo(0, 0); };
+        photo.src = link.href;
+        box.showModal();
+      });
+    }
+    size.addEventListener('click', () => { full = !full; fit(); });
+    close.addEventListener('click', () => box.close());
+    frame.addEventListener('click', (event) => { if (event.target === frame) box.close(); });
+    addEventListener('resize', () => { if (box.open && photo.naturalWidth) fit(); });
   }
 
   // Şemalar yalnızca görünürken çalışır

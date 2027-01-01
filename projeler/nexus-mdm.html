@@ -10,14 +10,22 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="NEXUS MDM: Kurumsal cihaz yönetim platformu">
 <meta property="og:description" content="Şirketin bilgisayarlarını tek panelden izle, kilitle, yeniden başlat. Riskli bir işlem ikinci yönetici onaylamadan cihaza gitmez.">
+<link rel="canonical" href="https://kemalta.github.io/programlar/projeler/nexus-mdm.html">
+<meta property="og:url" content="https://kemalta.github.io/programlar/projeler/nexus-mdm.html">
+<meta property="og:site_name" content="Kemal Talha Ekici">
+<meta property="og:image" content="https://kemalta.github.io/programlar/paylasim/nexus-mdm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "NEXUS MDM", "description": "Şirketin bilgisayarlarını tek panelden izle, kilitle, yeniden başlat. Riskli bir işlem ikinci yönetici onaylamadan cihaza gitmez.", "inLanguage": "tr", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows", "author": {"@type": "Person", "name": "Kemal Talha Ekici", "url": "https://kemalta.github.io/programlar/", "sameAs": ["https://www.linkedin.com/in/kemal-talha-ekici-247712254/", "https://github.com/kemalta", "https://instagram.com/kemaltalhaekici"]}, "screenshot": ["https://kemalta.github.io/programlar/img/nexus-mdm.webp", "https://kemalta.github.io/programlar/img/nexus-mdm-cihaz.webp", "https://kemalta.github.io/programlar/img/nexus-mdm-islemler.webp", "https://kemalta.github.io/programlar/img/nexus-mdm-guvenlik.webp"]}</script>
 <link rel="icon" href="../favicon.svg?s=724df255" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Onest:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="../css/tokens.css?s=5e2b3912">
-<link rel="stylesheet" href="../css/site.css?s=6bbfab16">
+<link rel="stylesheet" href="../css/tokens.css?s=7106cedc">
+<link rel="stylesheet" href="../css/site.css?s=ddda0c2c">
 <script src="../js/hazir.js?s=4c1c442d"></script>
-<script src="../js/site.js?s=03e719a7" defer></script>
+<script src="../js/site.js?s=b2bb71ae" defer></script>
 </head>
 <body>
 <!-- Bu dosya araclar/uret.py ile üretilir. İkonlar: Lucide (ISC lisansı) -->
@@ -27,6 +35,9 @@
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
 </svg>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -35,7 +46,7 @@
 <div class="wrap nav">
 <a class="brand" href="../index.html" aria-label="Kemal Talha Ekici, ana sayfa">Kemal Talha Ekici</a>
 <nav aria-label="Ana menü"><button class="btn menu-button" type="button" popovertarget="menu">Menü</button><ul id="menu" popover>
-<li><a href="../index.html#projeler">Programlar</a></li>
+<li><a href="../projeler/index.html">Programlar</a></li>
 <li><a href="../index.html#hizmetler">Hizmetler</a></li>
 <li><a href="../index.html#yapay-zeka">Yapay zekâ</a></li>
 <li><a href="../index.html#hakkinda">Hakkında</a></li>
@@ -56,7 +67,7 @@
 </div>
 </div>
 <figure><div class="cerceve">
-<img src="../img/nexus-mdm.webp" width="1440" height="900" fetchpriority="high" alt="NEXUS MDM panosu: 48 cihaz, 41 çevrimiçi, 2 kritik bulgu, son 30 günün kayıtları ve platform dağılımı.">
+<a class="buyur" href="../img/nexus-mdm.webp" data-buyut aria-label="Büyüt: NEXUS MDM panosu: 48 cihaz, 41 çevrimiçi, 2 kritik bulgu, son 30 günün kayıtları ve platform dağılımı."><img src="../img/nexus-mdm.webp" width="1440" height="900" fetchpriority="high" alt="NEXUS MDM panosu: 48 cihaz, 41 çevrimiçi, 2 kritik bulgu, son 30 günün kayıtları ve platform dağılımı."><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a>
 </div>
 <figcaption>Bütün cihazlar tek panoda. Görüntülerdeki cihazlar simülasyon.</figcaption></figure>
 </div>
@@ -77,15 +88,15 @@
 </section>
 <div class="section ek-goruntu">
 <figure class="wrap second-shot">
-<img src="../img/nexus-mdm-cihaz.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Bir Mac’in sayfası: kimlik, donanım, yazılım, ağ bilgileri ve sağda gönderilebilecek uzaktan işlemler.">
+<a class="buyur" href="../img/nexus-mdm-cihaz.webp" data-buyut aria-label="Büyüt: Bir Mac’in sayfası: kimlik, donanım, yazılım, ağ bilgileri ve sağda gönderilebilecek uzaktan işlemler."><img src="../img/nexus-mdm-cihaz.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Bir Mac’in sayfası: kimlik, donanım, yazılım, ağ bilgileri ve sağda gönderilebilecek uzaktan işlemler."><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a>
 <figcaption>Bir cihazın bilgisi ve ona gönderilebilecek işlemler, örnek verilerle.</figcaption>
 </figure>
 <figure class="wrap second-shot">
-<img src="../img/nexus-mdm-islemler.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Uzaktan Yönetim ekranı: gönderilen işlemler, nedenleri, kimin istediği ve sonucu.">
+<a class="buyur" href="../img/nexus-mdm-islemler.webp" data-buyut aria-label="Büyüt: Uzaktan Yönetim ekranı: gönderilen işlemler, nedenleri, kimin istediği ve sonucu."><img src="../img/nexus-mdm-islemler.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Uzaktan Yönetim ekranı: gönderilen işlemler, nedenleri, kimin istediği ve sonucu."><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a>
 <figcaption>Her işlem nedeniyle ve isteyeniyle kayda geçer, örnek verilerle.</figcaption>
 </figure>
 <figure class="wrap second-shot">
-<img src="../img/nexus-mdm-guvenlik.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Güvenlik Merkezi: disk şifreleme, güvenlik duvarı, antivirüs, ekran kilidi ve güncelleme oranları, altında açık bulgular.">
+<a class="buyur" href="../img/nexus-mdm-guvenlik.webp" data-buyut aria-label="Büyüt: Güvenlik Merkezi: disk şifreleme, güvenlik duvarı, antivirüs, ekran kilidi ve güncelleme oranları, altında açık bulgular."><img src="../img/nexus-mdm-guvenlik.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Güvenlik Merkezi: disk şifreleme, güvenlik duvarı, antivirüs, ekran kilidi ve güncelleme oranları, altında açık bulgular."><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a>
 <figcaption>Şifresiz disk, kapalı güvenlik duvarı ve eski güncelleme aynı yerde, örnek verilerle.</figcaption>
 </figure>
 </div>
@@ -133,8 +144,12 @@
 <a class="btn indir" href="mailto:kemaltalhaekici@gmail.com?subject=Yedek%20Bek%C3%A7isi%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Yedek-Bekcisi-Kur.exe.kilit" data-dosya="Yedek-Bekcisi-Kur.exe" data-ad="Yedek Bekçisi" aria-label="Yedek Bekçisi: indir (13 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir</a>
 </li>
 <li class="mal">
-<a class="mal-ad" href="../projeler/disk-takip.html"><b>Disk Takip</b><span>Hangi disk kimde, ne zaman alındı</span></a>
-<a class="btn indir" href="mailto:kemaltalhaekici@gmail.com?subject=Disk%20Takip%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Disk-Takip.zip.kilit" data-dosya="Disk-Takip.zip" data-ad="Disk Takip" aria-label="Disk Takip: indir (12 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir</a>
+<a class="mal-ad" href="../projeler/disk-takip.html"><b>Disk Takip</b><span>Hangi disk kimde, içinde ne var</span></a>
+<a class="btn indir" href="mailto:kemaltalhaekici@gmail.com?subject=Disk%20Takip%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Disk-Takip.zip.kilit" data-dosya="Disk-Takip.zip" data-ad="Disk Takip" aria-label="Disk Takip: indir (14 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir</a>
+</li>
+<li class="mal">
+<a class="mal-ad" href="../projeler/kesinti-defteri.html"><b>Kesinti Defteri</b><span>İnternet, site ve cihaz kesintisi takibi</span></a>
+<a class="btn indir" href="mailto:kemaltalhaekici@gmail.com?subject=Kesinti%20Defteri%3A%20indirme%20%C5%9Fifresi" data-kilit="../indir/Kesinti-Defteri-Kur.exe.kilit" data-dosya="Kesinti-Defteri-Kur.exe" data-ad="Kesinti Defteri" aria-label="Kesinti Defteri: indir (13 MB), şifre gerekir"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>İndir</a>
 </li>
 <li class="mal">
 <a class="mal-ad" href="../projeler/sentinel.html"><b>Sentinel</b><span>Ağını izleyen güvenlik paneli</span></a>
@@ -149,7 +164,7 @@
 </section>
 
 <nav class="komsular" aria-label="Diğer programlar"><div class="wrap pager">
-<a href="disk-takip.html"><span class="muted">Önceki</span><span class="pager-name">Disk Takip</span></a>
+<a href="kesinti-defteri.html"><span class="muted">Önceki</span><span class="pager-name">Kesinti Defteri</span></a>
 <a href="sentinel.html"><span class="muted">Sonraki</span><span class="pager-name">Sentinel</span></a>
 </div></nav>
 </main>
@@ -168,7 +183,7 @@
 </ul>
 </div>
 </div>
-<div class="wrap foot"><p>© 2026 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
+<div class="wrap foot"><p>© 2027 Kemal Talha Ekici</p><a class="text-link" href="#">Başa dön</a></div>
 </div>
 </footer>
 <p class="sr-only" role="status" data-status></p>

@@ -22,6 +22,7 @@
   --tabela-3: #45bd88;
   --tabela-4: #7ba2fa;
   --tabela-5: #f0714c;
+  --tabela-6: #b3cf4a;
 
   /* Yazı */
   --font-display: "Baloo 2", "Trebuchet MS", "Segoe UI", sans-serif;
@@ -108,3 +109,4 @@
 }
 .r0 { --renk: var(--tabela-0); } .r1 { --renk: var(--tabela-1); } .r2 { --renk: var(--tabela-2); }
 .r3 { --renk: var(--tabela-3); } .r4 { --renk: var(--tabela-4); } .r5 { --renk: var(--tabela-5); }
+.r6 { --renk: var(--tabela-6); }
